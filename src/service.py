@@ -1,5 +1,6 @@
 """Capa de repositorio (Adapter) y servicio de negocio para ControlFix API."""
 from datetime import datetime, timezone
+from policies import POLICIES, PolicyConflictError
 
 
 class NotFoundError(Exception):
@@ -97,10 +98,12 @@ class RepairService:
             raise NotFoundError(f"No existe el servicio '{data.service_code}'")
         if self.repo.find_by_order_number(data.order_number) is not None:
             raise ConflictError(f"Ya existe la orden '{data.order_number}'")
-        if self.repo.count_active_by_cedula(data.cedula) >= MAX_ACTIVE_ORDERS_PER_CEDULA:
-            raise ConflictError(
-                f"Máximo {MAX_ACTIVE_ORDERS_PER_CEDULA} órdenes activas por cédula ({data.cedula})"
-            )
+        policy = POLICIES[getattr(data, "order_type", "regular")]
+        active_count = self.repo.count_active_by_cedula(data.cedula)
+        try:
+            policy.validate(active_count, data.cedula)
+        except PolicyConflictError as exc:
+            raise ConflictError(str(exc)) from exc
 
         now = datetime.now(timezone.utc).isoformat()
         doc = {

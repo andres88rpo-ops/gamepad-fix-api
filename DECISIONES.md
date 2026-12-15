@@ -1,17 +1,17 @@
 # Decisiones de diseño · ControlFix API
 
-## 1. Separación de capas y patrón Adapter (`OrdersRepo`)
+## 1. Arquitectura MVC + Patrones Singleton, Adapter y Strategy
 
-- **Contexto:** La API de reparación de controles necesita conectarse a MongoDB Atlas en producción (Vercel) y a `mongomock://` en las pruebas automáticas sin duplicar lógica de negocio.
+- **Contexto:** La API de reparación de controles necesita ser mantenible, conectarse a MongoDB Atlas en Vercel y a `mongomock://` en pruebas, y permitir reglas distintas por tipo de orden (`regular` vs `express`) sin llenar el servicio de condicionales.
 - **Opciones consideradas:**
-  1. Consultar `db["orders"]` directamente dentro de cada ruta de `src/main.py`.
-  2. Aislar las consultas en una clase repositorio (`OrdersRepo` en `src/service.py`) que actúa como **Adapter** entre el servicio (`RepairService`) y MongoDB.
-- **Decisión y motivo:** Se eligió la opción 2 (**Adapter**). Así `RepairService` concentra las reglas de negocio (límite de 2 órdenes activas por cédula, órdenes no duplicadas, y permisos técnico vs. cliente) sin acoplarse a la sintaxis de `pymongo`.
+  1. Poner toda la lógica, conexión a MongoDB y condicionales `if order_type == ...` dentro de `src/main.py`.
+  2. Separar en **MVC** apoyado en **Singleton** (`src/db.py`), **Adapter** (`OrdersRepo` en `src/service.py`) y **Strategy** (`POLICIES` en `src/policies.py`).
+- **Decisión y motivo:** Se eligió la opción 2.
+  - **Singleton (`_client` con `@lru_cache`):** evita abrir una conexión nueva a Atlas en cada petición serverless.
+  - **Adapter (`OrdersRepo`):** desacopla `RepairService` de `pymongo`.
+  - **Strategy (`RegularRepairPolicy` y `ExpressRepairPolicy`):** cada estrategia define su regla (`2` vs `1` orden activa por cédula) y `RepairService` la ejecuta sin `if/elif`.
+  - **Protección de endpoints:** solo `/health`, `/services`, `/token` y `/auth/google*` son públicos; todo `/orders` exige JWT (`401`) y `PATCH /orders/{order_number}` exige rol `tecnico` (`403`).
 - **Cómo verificarlo:**
-  - En código: `OrdersRepo` y `RepairService` en `src/service.py`.
-  - Con pruebas: `python -m pytest` (ejecuta los 4 tests contra `mongomock://`).
-  - En producción:
-    1. `GET /health` → `200 {"status": "ok"}`
-    2. `POST /token` → obtiene JWT
-    3. `POST /orders` (2 veces con la misma cédula) → `201`; al intentar una 3ra → `409 Conflict`
-    4. `DELETE /orders/ORD-101` → `204 No Content`
+  - En código: `src/db.py` (Singleton), `src/service.py` (Adapter), `src/policies.py` (Strategy), `src/main.py` (Controlador MVC y permisos).
+  - Con pruebas: `python -m pytest` (prueba `401`, `403`, `201 → 409 → 204`).
+  - En vivo / Swagger (`/docs`): cada endpoint indica explícitamente `[PÚBLICO]`, `[PROTEGIDO · JWT]` o `[PROTEGIDO · SOLO TÉCNICO]`.

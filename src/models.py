@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 EstadoOrden = Literal["recibido", "en_diagnostico", "en_reparacion", "listo", "entregado"]
 Consola = Literal["PS5", "PS4", "Xbox Series", "Xbox One", "Nintendo Switch"]
+TipoOrden = Literal["regular", "express"]
 
 
 class OrderCreate(BaseModel):
@@ -16,6 +17,7 @@ class OrderCreate(BaseModel):
     controller_model: str = Field(min_length=2, max_length=60, examples=["DualSense Blanco"])
     problem_reported: str = Field(min_length=4, max_length=300, examples=["Drift en joystick izquierdo"])
     service_code: str = Field(min_length=2, max_length=20, examples=["DRIFT"])
+    order_type: TipoOrden = Field(default="regular", examples=["regular"])
 
 
 class GoogleTokenIn(BaseModel):

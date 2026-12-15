@@ -53,17 +53,17 @@ def get_current_user(token: str | None = Depends(oauth2_scheme)) -> dict:
     return {"email": payload["sub"], "role": payload.get("role", "cliente")}
 
 
-@app.get("/health", summary="Estado de la API", tags=["operación"])
+@app.get("/health", summary="[PÚBLICO] Estado de la API", tags=["operación"])
 def health():
     return {"status": "ok"}
 
 
-@app.get("/services", summary="Catálogo de reparaciones disponibles", tags=["catálogo"])
+@app.get("/services", summary="[PÚBLICO] Catálogo de reparaciones disponibles", tags=["catálogo"])
 def list_services(service: RepairService = Depends(get_service)):
     return service.list_services()
 
 
-@app.post("/token", summary="Iniciar sesión y obtener JWT", tags=["auth"])
+@app.post("/token", summary="[PÚBLICO] Iniciar sesión y obtener JWT", tags=["auth"])
 def login(form: OAuth2PasswordRequestForm = Depends()):
     database = get_db()
     ensure_seed(database)
@@ -92,7 +92,7 @@ def _upsert_google_user_and_issue_jwt(google_user: dict) -> dict:
     return {"access_token": token, "token_type": "bearer", "email": google_user["email"], "role": role}
 
 
-@app.get("/auth/google/login", summary="Iniciar sesión con Google (OAuth2 + OpenID Connect)", tags=["auth"])
+@app.get("/auth/google/login", summary="[PÚBLICO] Iniciar sesión con Google (OAuth2 + OpenID Connect)", tags=["auth"])
 def google_login(request: Request):
     callback_url = str(request.url_for("google_callback"))
     try:
@@ -102,7 +102,7 @@ def google_login(request: Request):
     return RedirectResponse(url)
 
 
-@app.get("/auth/google/callback", summary="Callback OAuth2/OIDC de Google", tags=["auth"])
+@app.get("/auth/google/callback", summary="[PÚBLICO] Callback OAuth2/OIDC de Google", tags=["auth"])
 def google_callback(code: str, request: Request):
     callback_url = str(request.url_for("google_callback"))
     try:
@@ -112,7 +112,7 @@ def google_callback(code: str, request: Request):
     return _upsert_google_user_and_issue_jwt(google_user)
 
 
-@app.post("/auth/google", summary="Validar id_token OpenID Connect de Google", tags=["auth"])
+@app.post("/auth/google", summary="[PÚBLICO] Validar id_token OpenID Connect de Google", tags=["auth"])
 def google_id_token_login(data: GoogleTokenIn):
     try:
         google_user = verify_google_id_token(data.id_token)
@@ -121,7 +121,7 @@ def google_id_token_login(data: GoogleTokenIn):
     return _upsert_google_user_and_issue_jwt(google_user)
 
 
-@app.post("/orders", status_code=status.HTTP_201_CREATED, summary="Registrar entrada de control", tags=["órdenes"])
+@app.post("/orders", status_code=status.HTTP_201_CREATED, summary="[PROTEGIDO · JWT] Registrar entrada de control", tags=["órdenes"])
 def create_order(
     data: OrderCreate,
     user: dict = Depends(get_current_user),
@@ -135,7 +135,7 @@ def create_order(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
-@app.get("/orders", summary="Listar órdenes (filtrable por cédula)", tags=["órdenes"])
+@app.get("/orders", summary="[PROTEGIDO · JWT] Listar órdenes (cliente solo ve las suyas; técnico ve todas)", tags=["órdenes"])
 def list_orders(
     cedula: str | None = Query(default=None, description="Filtrar por número de cédula"),
     user: dict = Depends(get_current_user),
@@ -144,7 +144,7 @@ def list_orders(
     return service.list_orders(user=user, cedula=cedula)
 
 
-@app.get("/orders/{order_number}", summary="Consultar orden por número de orden", tags=["órdenes"])
+@app.get("/orders/{order_number}", summary="[PROTEGIDO · JWT] Consultar orden por número de orden", tags=["órdenes"])
 def get_order(
     order_number: str,
     user: dict = Depends(get_current_user),
@@ -158,7 +158,7 @@ def get_order(
         raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
-@app.patch("/orders/{order_number}", summary="Actualizar diagnóstico y estado (solo técnico)", tags=["órdenes"])
+@app.patch("/orders/{order_number}", summary="[PROTEGIDO · SOLO TÉCNICO] Actualizar diagnóstico y estado", tags=["órdenes"])
 def update_order(
     order_number: str,
     data: OrderUpdate,
@@ -173,7 +173,7 @@ def update_order(
         raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
-@app.delete("/orders/{order_number}", status_code=status.HTTP_204_NO_CONTENT, summary="Cancelar / eliminar orden", tags=["órdenes"])
+@app.delete("/orders/{order_number}", status_code=status.HTTP_204_NO_CONTENT, summary="[PROTEGIDO · JWT] Cancelar / eliminar orden", tags=["órdenes"])
 def delete_order(
     order_number: str,
     user: dict = Depends(get_current_user),
