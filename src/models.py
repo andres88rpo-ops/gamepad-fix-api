@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 EstadoOrden = Literal["recibido", "en_diagnostico", "en_reparacion", "listo", "entregado"]
-Consola = Literal["PS5", "PS4", "Xbox Series", "Xbox One", "Nintendo Switch"]
+Consola = Literal["PS5", "PS4", "Xbox Series", "Xbox One", "Nintendo Switch", "PC Escritorio", "Portátil", "GPU"]
 TipoOrden = Literal["regular", "express"]
 
 

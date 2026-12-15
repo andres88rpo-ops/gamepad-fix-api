@@ -185,8 +185,10 @@
     }
     .product-card img {
       width: 100%;
-      height: 230px;
-      object-fit: cover;
+      height: 265px;
+      object-fit: contain;
+      background: #f3f0ec;
+      padding: 10px;
       border-bottom: 1px solid var(--border);
     }
     .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
@@ -232,7 +234,7 @@
 </head>
 <body>
   <div class="topbar-notice">
-    ControlFix Taller · Compra, venta y reparación profesional de controles PS4, PS5, Xbox y Nintendo Switch
+    ControlFix Taller · Controles PS4/PS5/Xbox/Switch + Mantenimiento de PC Escritorio, Portátiles y Tarjetas Gráficas
   </div>
 
   <header>
@@ -255,9 +257,9 @@
     <section class="hero">
       <div>
         <div class="badge" id="api-status-badge">🟢 API Online · Verificando...</div>
-        <h1>Controles como nuevos, listos para jugar o reparar.</h1>
+        <h1>Controles, PC y portátiles como nuevos.</h1>
         <p>
-          Compra controles originales revisados en nuestro taller o registra el tuyo para diagnóstico técnico y reparación de drift, puertos USB-C, gatillos y mantenimiento.
+          Compra controles originales revisados en nuestro taller o registra tu control, PC de escritorio, portátil o tarjeta gráfica para diagnóstico técnico, limpieza y cambio de pasta térmica.
         </p>
         <div class="hero-actions">
           <a href="#controles" class="btn btn-primary">Ver controles disponibles</a>
@@ -266,8 +268,8 @@
       </div>
       <div class="collage">
         <img class="tall" src="/static/img/hero_berry.jpg" alt="Control DualShock 4 Berry Blue" />
-        <img src="/static/img/hero_controles.jpg" alt="Controles PS4 en taller" />
-        <img src="/static/img/hero_placa.jpg" alt="Placa JDM-001 en diagnóstico" />
+        <img src="/static/img/carrusel_estacion.jpg" alt="Estación con tapete antiestático" />
+        <img src="/static/img/carrusel_gpu.jpg" alt="Mantenimiento de GPU y PC" />
       </div>
     </section>
 

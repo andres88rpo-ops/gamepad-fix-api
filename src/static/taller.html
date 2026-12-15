@@ -181,6 +181,73 @@
     @media (max-width: 900px) {
       .workspace { grid-template-columns: 1fr; }
     }
+    .carousel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .carousel-stage {
+      position: relative;
+      background: #111317;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.92);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+    .carousel-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .carousel-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .carousel-thumbs img {
+      width: 96px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
+    }
+    .carousel-thumbs img.active { opacity: 1; border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -214,10 +281,24 @@
     <div class="page-head">
       <div>
         <h1>Recepción y Seguimiento de Procesos</h1>
-        <div class="muted">Registra entrada de controles, actualiza diagnósticos como técnico o consulta tus órdenes con JWT.</div>
+        <div class="muted">Controles de consola, PC de escritorio, portátiles y GPUs · Registra entradas o consulta tus órdenes con JWT.</div>
       </div>
       <a href="/" class="btn btn-ghost btn-sm">← Volver a Vitrina</a>
     </div>
+
+    <section class="carousel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+        <strong>🔧 Nuestro banco de trabajo (tapete antiestático, calibración, PC y GPUs)</strong>
+        <span class="muted" id="carousel-counter">1 / 6</span>
+      </div>
+      <div class="carousel-stage">
+        <img id="carousel-main" src="/static/img/carrusel_estacion.jpg" alt="Estación de trabajo ControlFix" />
+        <button class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Anterior">‹</button>
+        <button class="carousel-btn next" onclick="moveSlide(1)" aria-label="Siguiente">›</button>
+        <div class="carousel-caption" id="carousel-caption">Estación técnica con tapete antiestático y control en revisión</div>
+      </div>
+      <div class="carousel-thumbs" id="carousel-thumbs"></div>
+    </section>
 
     <div class="workspace">
       <div class="card">
@@ -248,28 +329,33 @@
           <input id="f-name" required placeholder="Andrés Restrepo" />
           <div class="row-2">
             <div>
-              <label>Consola</label>
+              <label>Equipo / Consola</label>
               <select id="f-console">
                 <option value="PS4">PS4</option>
                 <option value="PS5">PS5</option>
                 <option value="Xbox Series">Xbox Series</option>
                 <option value="Xbox One">Xbox One</option>
                 <option value="Nintendo Switch">Nintendo Switch</option>
+                <option value="PC Escritorio">PC Escritorio</option>
+                <option value="Portátil">Portátil</option>
+                <option value="GPU">Tarjeta Gráfica (GPU)</option>
               </select>
             </div>
             <div>
               <label>Modelo / Color</label>
-              <input id="f-model" required placeholder="DualShock 4 Berry Blue" />
+              <input id="f-model" required placeholder="DualShock 4 / RTX 3060 / Laptop" />
             </div>
           </div>
           <div class="row-2">
             <div>
               <label>Servicio</label>
               <select id="f-service">
-                <option value="DRIFT">DRIFT</option>
-                <option value="USBC">USBC</option>
-                <option value="BOTON">BOTON</option>
-                <option value="MANT">MANT</option>
+                <option value="DRIFT">DRIFT (Joystick)</option>
+                <option value="USBC">USBC (Puerto)</option>
+                <option value="BOTON">BOTON (Gatillos)</option>
+                <option value="MANT">MANT (Control)</option>
+                <option value="PC_MANT">PC_MANT (PC / Portátil)</option>
+                <option value="GPU_MANT">GPU_MANT (Pasta GPU)</option>
               </select>
             </div>
             <div>
@@ -474,6 +560,30 @@
     document.getElementById('quick-search').addEventListener('input', () => {
       if (token) cargarOrdenes();
     });
+
+    const SLIDES = [
+      { src: '/static/img/carrusel_estacion.jpg', cap: 'Estación técnica con tapete antiestático y control abierto' },
+      { src: '/static/img/carrusel_3controles.jpg', cap: 'Tres controles PS4 en mantenimiento simultáneo sobre tapete ESD' },
+      { src: '/static/img/carrusel_jdm040.jpg', cap: 'Inspección electrónica de placa JDM-040 y análogos' },
+      { src: '/static/img/carrusel_calibracion.jpg', cap: 'Calibración digital de análogos DualShock JDM-001 (0.000 drift)' },
+      { src: '/static/img/carrusel_pc.jpg', cap: 'Mantenimiento preventivo y ensamble de PC de escritorio' },
+      { src: '/static/img/carrusel_gpu.jpg', cap: 'Limpieza y cambio de pasta térmica de tarjeta gráfica (GPU)' },
+    ];
+    let slideIdx = 0;
+
+    function renderSlide() {
+      const s = SLIDES[slideIdx];
+      document.getElementById('carousel-main').src = s.src;
+      document.getElementById('carousel-caption').textContent = s.cap;
+      document.getElementById('carousel-counter').textContent = `${slideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('carousel-thumbs').innerHTML = SLIDES.map((it, i) => `
+        <img src="${it.src}" class="${i === slideIdx ? 'active' : ''}" onclick="goSlide(${i})" alt="${it.cap}" />
+      `).join('');
+    }
+    function moveSlide(delta) { slideIdx = (slideIdx + delta + SLIDES.length) % SLIDES.length; renderSlide(); }
+    function goSlide(i) { slideIdx = i; renderSlide(); }
+    renderSlide();
+    setInterval(() => moveSlide(1), 5000);
 
     updateAuthUI();
     cargarOrdenes();
