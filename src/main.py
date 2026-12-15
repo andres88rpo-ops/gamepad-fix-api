@@ -42,6 +42,11 @@ if os.path.isdir(STATIC_DIR):
 def home():
     return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
+
+@app.get("/taller", include_in_schema=False)
+def taller_page():
+    return FileResponse(os.path.join(STATIC_DIR, "taller.html"))
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token", auto_error=False)
 
 

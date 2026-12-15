@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ControlFix · Taller &amp; API de Controles</title>
+  <title>ControlFix · Vitrina, Venta &amp; Taller de Controles</title>
   <style>
     :root {
       --bg: #faf9f7;
@@ -18,8 +18,6 @@
       --ok-bg: #e7f6ee;
       --warn: #9a5b00;
       --warn-bg: #fff4e0;
-      --err: #b02a37;
-      --err-bg: #fdebec;
       --border: #e6e2dc;
       --radius: 18px;
     }
@@ -75,33 +73,13 @@
     }
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       align-items: center;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
     }
-    .nav-links a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      gap: 8px;
-      min-width: 240px;
-    }
-    .search-box input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-size: 13.5px;
-      width: 100%;
-    }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -120,9 +98,8 @@
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-ghost { background: #fff; color: var(--ink); border-color: var(--border); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-sm { padding: 6px 13px; font-size: 12.5px; }
-    .btn-danger { background: var(--err-bg); color: var(--err); border-color: #f5c2c7; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 26px 20px 64px; }
 
     /* Hero */
     .hero {
@@ -134,7 +111,7 @@
       grid-template-columns: 1.05fr 1fr;
       gap: 28px;
       align-items: center;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
     .badge {
       display: inline-flex;
@@ -172,21 +149,25 @@
     }
     .collage .tall { grid-row: 1 / span 2; }
 
-    /* Sections */
     .section-title {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin: 28px 0 14px;
+      margin: 34px 0 14px;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .section-title h2 { margin: 0; font-size: 22px; }
-    .services-grid {
+    .section-title h2 { margin: 0; font-size: 23px; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .grid-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
-      margin-bottom: 32px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
     .card {
       background: var(--card);
@@ -194,6 +175,32 @@
       border-radius: var(--radius);
       padding: 18px;
     }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+    .pill-sale { background: var(--ok-bg); color: var(--ok); }
+    .pill-repair { background: var(--warn-bg); color: var(--warn); }
     .service-code {
       display: inline-block;
       background: var(--accent-soft);
@@ -204,103 +211,42 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .price { font-size: 19px; font-weight: 800; color: var(--accent-dark); margin: 10px 0 4px; }
-    .muted { color: var(--muted); font-size: 13px; }
-
-    /* Workspace grid */
-    .workspace {
-      display: grid;
-      grid-template-columns: 380px 1fr;
+    .price { font-size: 19px; font-weight: 800; color: var(--accent-dark); margin: 8px 0 4px; }
+    .cta-banner {
+      margin-top: 40px;
+      background: var(--accent-dark);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 20px;
-      align-items: start;
-    }
-    label { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; color: var(--ink); }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-family: inherit;
-      background: #fff;
-    }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .alert {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      display: none;
-    }
-    .alert.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #b7e4c7; }
-    .alert.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #f5c2c7; }
-    .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-    }
-    .pill.listo, .pill.entregado { background: var(--ok-bg); color: var(--ok); }
-    .pill.en_diagnostico, .pill.en_reparacion { background: var(--warn-bg); color: var(--warn); }
-    .order-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background: #fff;
-    }
-    .order-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .auth-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
     }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 22px; }
-      .workspace { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="topbar-notice">
-    ControlFix Taller · Diagnóstico profesional de controles PS4, PS5, Xbox y Nintendo Switch · Conectado a MongoDB Atlas
+    ControlFix Taller · Compra, venta y reparación profesional de controles PS4, PS5, Xbox y Nintendo Switch
   </div>
 
   <header>
     <div class="nav">
       <a class="brand" href="/">
-        <span class="brand-dot" id="health-dot"></span>
+        <span class="brand-dot"></span>
         ControlFix
       </a>
       <div class="nav-links">
+        <a href="/" class="active">Vitrina</a>
+        <a href="#controles">Controles (Venta y Taller)</a>
         <a href="#servicios">Servicios</a>
-        <a href="#taller">Registrar / Taller</a>
-        <a href="/docs" target="_blank">Swagger API ↗</a>
+        <a href="/docs" target="_blank">API Docs ↗</a>
       </div>
-      <div class="search-box">
-        <span>🔍</span>
-        <input id="quick-search" type="text" placeholder="Buscar por cédula u orden..." />
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <span id="session-badge" class="pill" style="background:#eee;color:#444;">Sin sesión</span>
-        <button id="btn-logout" class="btn btn-ghost btn-sm" style="display:none;" onclick="logout()">Salir</button>
-      </div>
+      <a href="/taller" class="btn btn-primary btn-sm">🛠️ Recepción y Seguimiento →</a>
     </div>
   </header>
 
@@ -308,13 +254,13 @@
     <section class="hero">
       <div>
         <div class="badge" id="api-status-badge">🟢 API Online · Verificando...</div>
-        <h1>Controles de consola como nuevos, con seguimiento real.</h1>
+        <h1>Controles como nuevos, listos para jugar o reparar.</h1>
         <p>
-          Registra la entrada de tu control por número de orden o cédula, consulta el diagnóstico técnico en tiempo real y controla reparaciones de drift, puertos USB-C, gatillos y mantenimiento.
+          Compra controles originales revisados en nuestro taller o registra el tuyo para diagnóstico técnico y reparación de drift, puertos USB-C, gatillos y mantenimiento.
         </p>
         <div class="hero-actions">
-          <a href="#taller" class="btn btn-primary">Registrar control</a>
-          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+          <a href="#controles" class="btn btn-primary">Ver controles disponibles</a>
+          <a href="/taller" class="btn btn-ghost">Ir a Recepción y Seguimiento →</a>
         </div>
       </div>
       <div class="collage">
@@ -324,308 +270,103 @@
       </div>
     </section>
 
+    <section id="controles">
+      <div class="section-title">
+        <h2>Controles en Vitrina · Venta y Taller</h2>
+        <span class="muted">1 disponible para venta · 2 en proceso de reparación</span>
+      </div>
+      <div class="grid-3">
+        <!-- 1 en venta -->
+        <article class="product-card">
+          <img src="/static/img/hero_berry.jpg" alt="DualShock 4 Berry Blue en venta" />
+          <div class="product-body">
+            <span class="pill pill-sale">✅ Disponible para venta</span>
+            <strong style="font-size:17px;">DualShock 4 · Berry Blue (Original)</strong>
+            <p class="muted" style="margin:6px 0 12px;">
+              Mantenimiento completo realizado, joysticks calibrados sin drift y batería probada. Listo para entrega inmediata.
+            </p>
+            <div class="price" style="margin-top:auto;">$195.000 COP</div>
+            <div style="margin-top:12px;">
+              <a href="/taller?interes=DualShock+4+Berry+Blue" class="btn btn-primary btn-sm" style="width:100%;">Apartar / Consultar en taller</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 por arreglar -->
+        <article class="product-card">
+          <img src="/static/img/repair_rojo.jpg" alt="DualShock 4 Rojo Translúcido por arreglar" />
+          <div class="product-body">
+            <span class="pill pill-repair">🛠️ Para arreglar · En taller</span>
+            <strong style="font-size:17px;">DualShock 4 · Rojo Translúcido</strong>
+            <p class="muted" style="margin:6px 0 12px;">
+              Edición especial translúcida en revisión de potenciómetros y limpieza interna antes de salir a vitrina.
+            </p>
+            <div class="muted" style="margin-top:auto;font-weight:600;">Estado: En diagnóstico</div>
+            <div style="margin-top:12px;">
+              <a href="/taller" class="btn btn-ghost btn-sm" style="width:100%;">Ver estado en Taller →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="/static/img/repair_negro.jpg" alt="DualShock 4 Negro por arreglar" />
+          <div class="product-body">
+            <span class="pill pill-repair">🛠️ Para arreglar · En taller</span>
+            <strong style="font-size:17px;">DualShock 4 · Jet Black</strong>
+            <p class="muted" style="margin:6px 0 12px;">
+              Control original en banco de pruebas para revisión de puerto de carga, membrana de botones y calibración.
+            </p>
+            <div class="muted" style="margin-top:auto;font-weight:600;">Estado: Pendiente de reparación</div>
+            <div style="margin-top:12px;">
+              <a href="/taller" class="btn btn-ghost btn-sm" style="width:100%;">Ver estado en Taller →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="servicios">
       <div class="section-title">
         <h2>Servicios del taller</h2>
-        <span class="muted">Cargados en vivo desde <code>GET /services</code></span>
+        <span class="muted">Precios y tiempos cargados desde <code>GET /services</code></span>
       </div>
-      <div class="services-grid" id="services-grid"></div>
+      <div class="grid-4" id="services-grid"></div>
     </section>
 
-    <section id="taller">
-      <div class="section-title">
-        <h2>Recepción y Seguimiento</h2>
-        <span class="muted">Autenticación JWT · Reglas MVC + Strategy + Adapter</span>
+    <section class="cta-banner">
+      <div>
+        <h2 style="margin:0 0 6px;font-size:22px;">¿Traes un control a revisión o quieres ver tu orden?</h2>
+        <div style="opacity:0.88;font-size:14.5px;">Ingresa al módulo operativo del taller para registrar entradas, consultar por cédula o actualizar diagnósticos.</div>
       </div>
-
-      <div class="workspace">
-        <!-- Columna izquierda: Login + Nueva orden -->
-        <div class="card">
-          <div class="auth-bar">
-            <div>
-              <strong>1. Acceso rápido (JWT)</strong>
-              <div class="muted" id="auth-hint">Elige un rol demo para probar:</div>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn btn-ghost btn-sm" onclick="demoLogin('cliente@controlfix.co')">👤 Cliente</button>
-              <button class="btn btn-primary btn-sm" onclick="demoLogin('tecnico@controlfix.co')">🛠️ Técnico</button>
-            </div>
-          </div>
-
-          <strong>2. Registrar entrada de control</strong>
-          <form id="order-form" onsubmit="crearOrden(event)">
-            <div class="row-2">
-              <div>
-                <label>N° Orden</label>
-                <input id="f-order" required placeholder="ORD-301" />
-              </div>
-              <div>
-                <label>Cédula</label>
-                <input id="f-cedula" required placeholder="1020304050" />
-              </div>
-            </div>
-            <label>Nombre del cliente</label>
-            <input id="f-name" required placeholder="Andrés Restrepo" />
-            <div class="row-2">
-              <div>
-                <label>Consola</label>
-                <select id="f-console">
-                  <option value="PS4">PS4</option>
-                  <option value="PS5">PS5</option>
-                  <option value="Xbox Series">Xbox Series</option>
-                  <option value="Xbox One">Xbox One</option>
-                  <option value="Nintendo Switch">Nintendo Switch</option>
-                </select>
-              </div>
-              <div>
-                <label>Modelo / Color</label>
-                <input id="f-model" required placeholder="DualShock 4 Berry Blue" />
-              </div>
-            </div>
-            <div class="row-2">
-              <div>
-                <label>Servicio</label>
-                <select id="f-service">
-                  <option value="DRIFT">DRIFT</option>
-                  <option value="USBC">USBC</option>
-                  <option value="BOTON">BOTON</option>
-                  <option value="MANT">MANT</option>
-                </select>
-              </div>
-              <div>
-                <label>Prioridad (Strategy)</label>
-                <select id="f-type">
-                  <option value="regular">Regular (máx. 2)</option>
-                  <option value="express">Express (máx. 1)</option>
-                </select>
-              </div>
-            </div>
-            <label>Falla reportada</label>
-            <textarea id="f-problem" rows="2" required placeholder="Drift en joystick izquierdo / placa JDM-001"></textarea>
-            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">Registrar entrada (POST /orders)</button>
-          </form>
-          <div id="form-msg" class="alert"></div>
-        </div>
-
-        <!-- Columna derecha: Lista de órdenes -->
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
-            <div>
-              <strong>Órdenes en taller</strong>
-              <div class="muted" id="orders-subtitle">Inicia sesión arriba como Cliente o Técnico para consultar.</div>
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="cargarOrdenes()">↻ Actualizar</button>
-          </div>
-          <div id="orders-list"></div>
-        </div>
-      </div>
+      <a href="/taller" class="btn btn-ghost" style="background:#fff;color:var(--accent-dark);">Ir a Recepción y Seguimiento →</a>
     </section>
   </main>
 
   <script>
-    let token = localStorage.getItem('cf_token') || '';
-    let userRole = localStorage.getItem('cf_role') || '';
-    let userEmail = localStorage.getItem('cf_email') || '';
-
-    function showMsg(text, ok) {
-      const el = document.getElementById('form-msg');
-      el.className = 'alert ' + (ok ? 'ok' : 'err');
-      el.textContent = text;
-    }
-
-    function updateAuthUI() {
-      const badge = document.getElementById('session-badge');
-      const btnOut = document.getElementById('btn-logout');
-      if (token) {
-        badge.textContent = `${userRole.toUpperCase()} · ${userEmail}`;
-        badge.style.background = '#e7f6ee';
-        badge.style.color = '#157347';
-        btnOut.style.display = 'inline-flex';
-      } else {
-        badge.textContent = 'Sin sesión';
-        badge.style.background = '#eee';
-        badge.style.color = '#444';
-        btnOut.style.display = 'none';
-      }
-    }
-
-    function logout() {
-      token = ''; userRole = ''; userEmail = '';
-      localStorage.removeItem('cf_token');
-      localStorage.removeItem('cf_role');
-      localStorage.removeItem('cf_email');
-      updateAuthUI();
-      document.getElementById('orders-list').innerHTML = '';
-      document.getElementById('orders-subtitle').textContent = 'Inicia sesión arriba como Cliente o Técnico para consultar.';
-    }
-
-    async function checkHealthAndServices() {
+    async function loadPublicData() {
       try {
         const rh = await fetch('/health');
         const dh = await rh.json();
         document.getElementById('api-status-badge').textContent = dh.status === 'ok'
-          ? '🟢 API Online · Conectada a MongoDB'
+          ? '🟢 API Online · Conectada a MongoDB Atlas'
           : '🟡 API con advertencia';
 
         const rs = await fetch('/services');
         const services = await rs.json();
-        const grid = document.getElementById('services-grid');
-        grid.innerHTML = services.map(s => `
+        document.getElementById('services-grid').innerHTML = services.map(s => `
           <div class="card">
             <span class="service-code">${s.code}</span>
             <div style="font-weight:700;font-size:15px;">${s.name}</div>
             <div class="price">$${Number(s.price_cop).toLocaleString('es-CO')} COP</div>
             <div class="muted" style="margin-bottom:12px;">Tiempo estimado: ${s.estimated_hours}h</div>
-            <button class="btn btn-ghost btn-sm" onclick="elegirServicio('${s.code}')">Seleccionar</button>
+            <a href="/taller?servicio=${encodeURIComponent(s.code)}" class="btn btn-ghost btn-sm">Solicitar servicio →</a>
           </div>
         `).join('');
-      } catch (e) {
-        document.getElementById('api-status-badge').textContent = '🔴 Error conectando con la API';
+      } catch {
+        document.getElementById('api-status-badge').textContent = '🔴 Sin conexión con la API';
       }
     }
-
-    function elegirServicio(code) {
-      document.getElementById('f-service').value = code;
-      document.getElementById('taller').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    async function demoLogin(email) {
-      const body = new URLSearchParams({ username: email, password: 'demo1234' });
-      const r = await fetch('/token', { method: 'POST', body });
-      const d = await r.json();
-      if (!r.ok) return showMsg(d.detail || 'Error al iniciar sesión', false);
-      token = d.access_token;
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      userRole = payload.role;
-      userEmail = payload.sub;
-      localStorage.setItem('cf_token', token);
-      localStorage.setItem('cf_role', userRole);
-      localStorage.setItem('cf_email', userEmail);
-      updateAuthUI();
-      showMsg(`Sesión iniciada como ${userRole} (${userEmail})`, true);
-      cargarOrdenes();
-    }
-
-    async function crearOrden(ev) {
-      ev.preventDefault();
-      if (!token) return showMsg('Primero inicia sesión arriba (Cliente o Técnico).', false);
-      const payload = {
-        order_number: document.getElementById('f-order').value.trim(),
-        cedula: document.getElementById('f-cedula').value.trim(),
-        client_name: document.getElementById('f-name').value.trim(),
-        console: document.getElementById('f-console').value,
-        controller_model: document.getElementById('f-model').value.trim(),
-        service_code: document.getElementById('f-service').value,
-        order_type: document.getElementById('f-type').value,
-        problem_reported: document.getElementById('f-problem').value.trim(),
-      };
-      const r = await fetch('/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(payload),
-      });
-      const d = await r.json();
-      if (!r.ok) return showMsg(`HTTP ${r.status}: ${d.detail || 'Error'}`, false);
-      showMsg(`Orden ${d.order_number} creada correctamente (HTTP 201).`, true);
-      document.getElementById('order-form').reset();
-      cargarOrdenes();
-    }
-
-    async function cargarOrdenes() {
-      const box = document.getElementById('orders-list');
-      const sub = document.getElementById('orders-subtitle');
-      if (!token) {
-        box.innerHTML = '<div class="muted">Haz clic en <strong>👤 Cliente</strong> o <strong>🛠️ Técnico</strong> para cargar las órdenes.</div>';
-        return;
-      }
-      const q = document.getElementById('quick-search').value.trim();
-      const url = q && /^\d+$/.test(q) ? `/orders?cedula=${encodeURIComponent(q)}` : '/orders';
-      const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-      if (!r.ok) {
-        box.innerHTML = '<div class="muted">Sesión expirada. Vuelve a iniciar sesión arriba.</div>';
-        return;
-      }
-      let orders = await r.json();
-      if (q && !/^\d+$/.test(q)) {
-        orders = orders.filter(o =>
-          o.order_number.toLowerCase().includes(q.toLowerCase()) ||
-          o.client_name.toLowerCase().includes(q.toLowerCase()) ||
-          o.cedula.includes(q)
-        );
-      }
-      sub.textContent = `Mostrando ${orders.length} orden(es) · Rol actual: ${userRole}`;
-      if (!orders.length) {
-        box.innerHTML = '<div class="muted">No hay órdenes registradas todavía. Crea una en el formulario de la izquierda.</div>';
-        return;
-      }
-      box.innerHTML = orders.map(o => `
-        <div class="order-item">
-          <div class="order-head">
-            <div>
-              <strong>${o.order_number}</strong> · ${o.console} (${o.controller_model})
-              <div class="muted">Cliente: ${o.client_name} · CC ${o.cedula} · Servicio: ${o.service_code}</div>
-            </div>
-            <span class="pill ${o.status}">${o.status}</span>
-          </div>
-          <div style="font-size:13.5px;margin:6px 0;">
-            <strong>Falla:</strong> ${o.problem_reported}<br/>
-            <strong>Diagnóstico:</strong> ${o.diagnosis}
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;">
-            ${userRole === 'tecnico' ? `
-              <input id="diag-${o.order_number}" placeholder="Nuevo diagnóstico..." style="max-width:210px;padding:6px 10px;" />
-              <select id="st-${o.order_number}" style="max-width:145px;padding:6px 10px;">
-                <option value="recibido" ${o.status==='recibido'?'selected':''}>recibido</option>
-                <option value="en_diagnostico" ${o.status==='en_diagnostico'?'selected':''}>en_diagnostico</option>
-                <option value="en_reparacion" ${o.status==='en_reparacion'?'selected':''}>en_reparacion</option>
-                <option value="listo" ${o.status==='listo'?'selected':''}>listo</option>
-                <option value="entregado" ${o.status==='entregado'?'selected':''}>entregado</option>
-              </select>
-              <button class="btn btn-primary btn-sm" onclick="actualizarOrden('${o.order_number}')">Guardar</button>
-            ` : ''}
-            <button class="btn btn-danger btn-sm" onclick="eliminarOrden('${o.order_number}')">Cancelar orden</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function actualizarOrden(orderNumber) {
-      const diag = document.getElementById(`diag-${orderNumber}`).value.trim();
-      const st = document.getElementById(`st-${orderNumber}`).value;
-      const body = { status: st };
-      if (diag) body.diagnosis = diag;
-      const r = await fetch(`/orders/${encodeURIComponent(orderNumber)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(body),
-      });
-      const d = await r.json();
-      if (!r.ok) return showMsg(`HTTP ${r.status}: ${d.detail}`, false);
-      showMsg(`Orden ${orderNumber} actualizada a "${d.status}".`, true);
-      cargarOrdenes();
-    }
-
-    async function eliminarOrden(orderNumber) {
-      const r = await fetch(`/orders/${encodeURIComponent(orderNumber)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (r.status === 204) {
-        showMsg(`Orden ${orderNumber} eliminada (HTTP 204).`, true);
-        cargarOrdenes();
-      } else {
-        const d = await r.json();
-        showMsg(`HTTP ${r.status}: ${d.detail}`, false);
-      }
-    }
-
-    document.getElementById('quick-search').addEventListener('input', () => {
-      if (token) cargarOrdenes();
-    });
-
-    updateAuthUI();
-    checkHealthAndServices();
-    cargarOrdenes();
+    loadPublicData();
   </script>
 </body>
 </html>
