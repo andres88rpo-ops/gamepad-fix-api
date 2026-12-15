@@ -164,16 +164,31 @@
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
+    }
+    .featured-sale {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: stretch;
+      margin-bottom: 28px;
     }
     .product-card {
       background: var(--card);
@@ -183,13 +198,40 @@
       display: flex;
       flex-direction: column;
     }
-    .product-card img {
-      width: 100%;
-      height: 265px;
-      object-fit: contain;
-      background: #f3f0ec;
-      padding: 10px;
+    /* Efecto difuminado tipo Instagram para rellenar bordes sin recortar la foto */
+    .photo-stage {
+      position: relative;
+      height: 275px;
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e9e6e0;
+    }
+    .featured-sale .photo-stage {
+      height: 100%;
+      min-height: 320px;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+    .photo-stage .bg-blur {
+      position: absolute;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      filter: blur(18px) brightness(0.86) saturate(1.1);
+      transform: scale(1.12);
+    }
+    .photo-stage .fg-main {
+      position: relative;
+      z-index: 1;
+      max-width: 92%;
+      max-height: 92%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
     .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
     .pill {
@@ -229,6 +271,8 @@
     }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 22px; }
+      .featured-sale { grid-template-columns: 1fr; }
+      .featured-sale .photo-stage { border-right: none; border-bottom: 1px solid var(--border); min-height: 260px; }
     }
   </style>
 </head>
@@ -275,33 +319,43 @@
 
     <section id="controles">
       <div class="section-title">
-        <h2>Controles en Vitrina · Venta y Taller</h2>
-        <span class="muted">1 disponible para venta · 2 en proceso de reparación</span>
+        <h2>Disponible para la venta (1)</h2>
+        <span class="muted">Pieza única revisada en banco · Entrega inmediata en Medellín</span>
       </div>
-      <div class="grid-3">
-        <!-- 1 en venta -->
-        <article class="product-card">
-          <img src="/static/img/repair_negro.jpg" alt="Control Coleccionistas PS4 V1 Jet Black en venta" />
-          <div class="product-body">
-            <span class="pill pill-sale">✅ Disponible para venta · Medellín</span>
-            <strong style="font-size:17px;">Control Coleccionistas PS4 V1 (CUH-ZCT1E)</strong>
-            <p class="muted" style="margin:6px 0 12px;">
-              Primera edición lanzamiento · Placa <strong>JDM-001</strong> (firmware sep 2013). Estético y funcional 10/10, cero drift (0.000) y prueba 7/7 aprobada.
-            </p>
-            <div class="price" style="margin-top:auto;">
-              $180.000 COP
-              <span style="font-size:13px;color:var(--muted);text-decoration:line-through;font-weight:500;margin-left:6px;">$220.000</span>
-            </div>
-            <div style="margin-top:12px;display:flex;gap:8px;">
-              <a href="/taller?interes=Control+Coleccionistas+PS4+V1" class="btn btn-primary btn-sm" style="flex:1;">Apartar</a>
-              <a href="https://www.facebook.com/marketplace/item/4492586284288937" target="_blank" class="btn btn-ghost btn-sm">Ver anuncio ↗</a>
-            </div>
-          </div>
-        </article>
 
-        <!-- 2 por arreglar -->
+      <!-- 1 en venta, solo y destacado -->
+      <article class="featured-sale">
+        <div class="photo-stage">
+          <img class="bg-blur" src="/static/img/repair_negro.jpg" alt="" aria-hidden="true" />
+          <img class="fg-main" src="/static/img/repair_negro.jpg" alt="Control Coleccionistas PS4 V1 Jet Black en venta" />
+        </div>
+        <div class="product-body" style="padding:28px;">
+          <span class="pill pill-sale">✅ Disponible para venta · Medellín</span>
+          <h3 style="margin:0 0 10px;font-size:22px;">Control Coleccionistas PS4 V1 (CUH-ZCT1E)</h3>
+          <p class="muted" style="margin:0 0 16px;font-size:14.5px;">
+            Primera edición lanzamiento · Placa <strong>JDM-001</strong> (firmware sep 2013). Estético y funcional 10/10, cero drift (0.000) y prueba 7/7 aprobada con mantenimiento preventivo.
+          </p>
+          <div class="price" style="font-size:24px;margin-top:auto;">
+            $180.000 COP
+            <span style="font-size:14px;color:var(--muted);text-decoration:line-through;font-weight:500;margin-left:8px;">$220.000</span>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/taller?interes=Control+Coleccionistas+PS4+V1" class="btn btn-primary">Apartar en taller</a>
+            <a href="https://www.facebook.com/marketplace/item/4492586284288937" target="_blank" class="btn btn-ghost">Ver anuncio Marketplace ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-title">
+        <h2>Para arreglar en taller (2)</h2>
+        <span class="muted">Equipos en proceso de diagnóstico y calibración</span>
+      </div>
+      <div class="grid-2">
         <article class="product-card">
-          <img src="/static/img/hero_placa.jpg" alt="Control PS4 en diagnóstico de placa" />
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/hero_placa.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/hero_placa.jpg" alt="Control PS4 en diagnóstico de placa" />
+          </div>
           <div class="product-body">
             <span class="pill pill-repair">🛠️ Para arreglar · Banco #1</span>
             <strong style="font-size:17px;">Control PS4 · Diagnóstico de Placa</strong>
@@ -316,7 +370,10 @@
         </article>
 
         <article class="product-card">
-          <img src="/static/img/hero_controles.jpg" alt="Control PS4 en banco de pruebas" />
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/carrusel_3controles.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/carrusel_3controles.jpg" alt="Control PS4 en banco de pruebas" />
+          </div>
           <div class="product-body">
             <span class="pill pill-repair">🛠️ Para arreglar · Banco #2</span>
             <strong style="font-size:17px;">Control PS4 · Cambio de Análogo / Puerto</strong>
@@ -338,8 +395,11 @@
         <span class="muted">Historial real entregado en Medellín · 100% originales y calibrados</span>
       </div>
       <div class="grid-3">
-        <article class="product-card" style="opacity:0.95;">
-          <img src="/static/img/repair_rojo.jpg" alt="Control PS4 V2 Crystal Red vendido" style="filter:grayscale(15%);" />
+        <article class="product-card">
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/repair_rojo.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/repair_rojo.jpg" alt="Control PS4 V2 Crystal Red vendido" />
+          </div>
           <div class="product-body">
             <span class="pill pill-sold">✓ Vendido · $150.000 COP</span>
             <strong style="font-size:16.5px;">Control PS4 V2 Original · Crystal Red</strong>
@@ -348,8 +408,11 @@
           </div>
         </article>
 
-        <article class="product-card" style="opacity:0.95;">
-          <img src="/static/img/hero_berry.jpg" alt="Control PS4 V2 Berry Blue vendido" style="filter:grayscale(15%);" />
+        <article class="product-card">
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/hero_berry.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/hero_berry.jpg" alt="Control PS4 V2 Berry Blue vendido" />
+          </div>
           <div class="product-body">
             <span class="pill pill-sold">✓ Vendido · $150.000 COP</span>
             <strong style="font-size:16.5px;">Control PS4 V2 Original · Berry Blue</strong>
@@ -358,8 +421,11 @@
           </div>
         </article>
 
-        <article class="product-card" style="opacity:0.95;">
-          <img src="/static/img/sold_tlou.jpg" alt="Control PS4 V2 Jet Black vendido" style="filter:grayscale(15%);" />
+        <article class="product-card">
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/sold_tlou.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/sold_tlou.jpg" alt="Control PS4 V2 Jet Black vendido" />
+          </div>
           <div class="product-body">
             <span class="pill pill-sold">✓ Vendido · $140.000 COP</span>
             <strong style="font-size:16.5px;">Control PS4 V2 Original · Jet Black (JDM-055)</strong>
@@ -368,18 +434,24 @@
           </div>
         </article>
 
-        <article class="product-card" style="opacity:0.95;">
-          <img src="/static/img/hero_controles.jpg" alt="Control PS4 V1 Glacier White vendido" style="filter:grayscale(15%);" />
+        <article class="product-card">
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/sold_glacier.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/sold_glacier.jpg" alt="Control PS4 V1 Glacier White vendido" />
+          </div>
           <div class="product-body">
             <span class="pill pill-sold">✓ Vendido · $95.000 COP</span>
             <strong style="font-size:16.5px;">Control PS4 V1 · Glacier White</strong>
-            <p class="muted" style="margin:6px 0 12px;">Blanco original V1 restaurado con limpieza profunda y prueba completa.</p>
+            <p class="muted" style="margin:6px 0 12px;">Blanco original V1 restaurado con limpieza profunda, cambio de batería y prueba completa.</p>
             <a href="https://www.facebook.com/marketplace/item/1390820003234297" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Ver historial ↗</a>
           </div>
         </article>
 
-        <article class="product-card" style="opacity:0.95;">
-          <img src="/static/img/sold_uncharted.jpg" alt="Control PS4 V2 Jet Black vendido" style="filter:grayscale(15%);" />
+        <article class="product-card">
+          <div class="photo-stage">
+            <img class="bg-blur" src="/static/img/sold_uncharted.jpg" alt="" aria-hidden="true" />
+            <img class="fg-main" src="/static/img/sold_uncharted.jpg" alt="Control PS4 V2 Jet Black vendido" />
+          </div>
           <div class="product-body">
             <span class="pill pill-sold">✓ Vendido · $120.000 COP</span>
             <strong style="font-size:16.5px;">Control PS4 V2 Original · Jet Black #2</strong>
