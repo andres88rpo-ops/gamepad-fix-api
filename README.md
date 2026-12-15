@@ -3,6 +3,10 @@
 API REST en **FastAPI + MongoDB + JWT + Google OAuth2/OIDC** para registrar la entrada de controles de consolas (PS5, PS4, Xbox, Nintendo Switch), diagnóstico técnico, estado, número de orden y cédula del cliente.
 
 ## Arquitectura y Patrones Aplicados
+- **Modelo de Madurez de Richardson · Nivel 2:**
+  - **Recursos por sustantivos:** `/services`, `/orders`, `/orders/{order_number}`, `/health`.
+  - **Verbos HTTP semánticos:** `GET` (consultar), `POST` (crear), `PATCH` (actualizar diagnóstico/estado), `DELETE` (cancelar).
+  - **Códigos HTTP significativos:** `200`, `201`, `204`, `401` (sin token), `403` (rol sin permiso), `404` (no existe), `409` (conflicto de regla), `422` (esquema inválido).
 - **MVC:**
   - **Controlador:** `src/main.py` (valida entrada HTTP/Pydantic y traduce errores a códigos `401`, `403`, `404`, `409`, `422`).
   - **Modelo:** `src/service.py` + `src/policies.py` (reglas de negocio y acceso a datos).
