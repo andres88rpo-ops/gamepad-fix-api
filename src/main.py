@@ -1,0 +1,188 @@
+"""ControlFix API · Control de reparaciones de controles de consolas de videojuegos."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+
+import settings
+from db import get_db
+from google_oauth import GoogleAuthError, build_google_login_url, exchange_code_for_user, verify_google_id_token
+from models import GoogleTokenIn, OrderCreate, OrderUpdate
+from security import TokenAbsent, TokenExpired, TokenInvalid, create_access_token, decode_token, verify_password
+from seed import ensure_seed
+from service import ConflictError, ForbiddenError, NotFoundError, OrdersRepo, RepairService
+
+app = FastAPI(
+    title="ControlFix API · Reparación de Controles",
+    description="Registro de entrada, diagnóstico, estado, número de orden y cédula para controles de consolas.",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.allowed_origins(),
+    allow_origin_regex=r"^https://[a-z0-9-]+\.vercel\.app$",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token", auto_error=False)
+
+
+def get_service() -> RepairService:
+    database = get_db()
+    ensure_seed(database)
+    return RepairService(OrdersRepo(database))
+
+
+def get_current_user(token: str | None = Depends(oauth2_scheme)) -> dict:
+    try:
+        payload = decode_token(token)
+    except (TokenAbsent, TokenInvalid, TokenExpired) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token ausente, inválido o expirado",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from exc
+    return {"email": payload["sub"], "role": payload.get("role", "cliente")}
+
+
+@app.get("/health", summary="Estado de la API", tags=["operación"])
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/services", summary="Catálogo de reparaciones disponibles", tags=["catálogo"])
+def list_services(service: RepairService = Depends(get_service)):
+    return service.list_services()
+
+
+@app.post("/token", summary="Iniciar sesión y obtener JWT", tags=["auth"])
+def login(form: OAuth2PasswordRequestForm = Depends()):
+    database = get_db()
+    ensure_seed(database)
+    user = database["users"].find_one({"email": form.username})
+    if not user or not verify_password(form.password, user["password_hash"]):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Credenciales incorrectas")
+    token = create_access_token(email=user["email"], role=user["role"])
+    return {"access_token": token, "token_type": "bearer"}
+
+
+def _upsert_google_user_and_issue_jwt(google_user: dict) -> dict:
+    database = get_db()
+    ensure_seed(database)
+    existing = database["users"].find_one({"email": google_user["email"]})
+    if not existing:
+        database["users"].insert_one({
+            "email": google_user["email"],
+            "name": google_user["name"],
+            "role": "cliente",
+            "provider": "google_oidc",
+        })
+        role = "cliente"
+    else:
+        role = existing.get("role", "cliente")
+    token = create_access_token(email=google_user["email"], role=role)
+    return {"access_token": token, "token_type": "bearer", "email": google_user["email"], "role": role}
+
+
+@app.get("/auth/google/login", summary="Iniciar sesión con Google (OAuth2 + OpenID Connect)", tags=["auth"])
+def google_login(request: Request):
+    callback_url = str(request.url_for("google_callback"))
+    try:
+        url = build_google_login_url(redirect_uri=callback_url)
+    except GoogleAuthError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return RedirectResponse(url)
+
+
+@app.get("/auth/google/callback", summary="Callback OAuth2/OIDC de Google", tags=["auth"])
+def google_callback(code: str, request: Request):
+    callback_url = str(request.url_for("google_callback"))
+    try:
+        google_user = exchange_code_for_user(code=code, redirect_uri=callback_url)
+    except GoogleAuthError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    return _upsert_google_user_and_issue_jwt(google_user)
+
+
+@app.post("/auth/google", summary="Validar id_token OpenID Connect de Google", tags=["auth"])
+def google_id_token_login(data: GoogleTokenIn):
+    try:
+        google_user = verify_google_id_token(data.id_token)
+    except GoogleAuthError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    return _upsert_google_user_and_issue_jwt(google_user)
+
+
+@app.post("/orders", status_code=status.HTTP_201_CREATED, summary="Registrar entrada de control", tags=["órdenes"])
+def create_order(
+    data: OrderCreate,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        return service.create_order(data, owner=user["email"])
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.get("/orders", summary="Listar órdenes (filtrable por cédula)", tags=["órdenes"])
+def list_orders(
+    cedula: str | None = Query(default=None, description="Filtrar por número de cédula"),
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    return service.list_orders(user=user, cedula=cedula)
+
+
+@app.get("/orders/{order_number}", summary="Consultar orden por número de orden", tags=["órdenes"])
+def get_order(
+    order_number: str,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        return service.get_order(order_number, user=user)
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.patch("/orders/{order_number}", summary="Actualizar diagnóstico y estado (solo técnico)", tags=["órdenes"])
+def update_order(
+    order_number: str,
+    data: OrderUpdate,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        return service.update_order(order_number, data, user=user)
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.delete("/orders/{order_number}", status_code=status.HTTP_204_NO_CONTENT, summary="Cancelar / eliminar orden", tags=["órdenes"])
+def delete_order(
+    order_number: str,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        service.delete_order(order_number, user=user)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc

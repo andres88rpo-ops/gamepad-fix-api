@@ -1,0 +1,6 @@
+fastapi
+pymongo
+pyjwt
+pwdlib[argon2]
+python-dotenv
+python-multipart
