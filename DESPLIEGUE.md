@@ -3,8 +3,8 @@
 ## Entorno en la nube
 - **Plataforma API:** Vercel (Hobby · Python 3.12)
 - **Base de datos:** MongoDB Atlas (Cluster `M0` gratuito)
-- **URL pública (Production):** *(completar al terminar el deploy en Vercel, ej. `https://gamepad-fix-api.vercel.app`)*
-- **Documentación interactiva:** `<URL>/docs`
+- **URL pública (Production):** https://gamepad-fix-api.vercel.app
+- **Documentación interactiva:** https://gamepad-fix-api.vercel.app/docs
 
 ## Variables de entorno configuradas en Vercel (sin secretos en el repo)
 - `MONGO_URI` *(connection string `mongodb+srv://...` de Atlas)*
