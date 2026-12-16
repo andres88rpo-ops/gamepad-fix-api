@@ -3,51 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ControlFix · Vitrina, Venta &amp; Taller de Controles</title>
+  <title>ControlFix · Venta y Mantenimiento de Controles &amp; PC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f7;
-      --card: #ffffff;
-      --hero: #f3f0ec;
-      --ink: #171717;
-      --muted: #66635e;
-      --accent: #0f3d91;
-      --accent-dark: #0a2a66;
-      --accent-soft: #e9f0ff;
-      --ok: #157347;
-      --ok-bg: #e7f6ee;
-      --warn: #9a5b00;
-      --warn-bg: #fff4e0;
-      --border: #e6e2dc;
+      --bg: #0B0D12;
+      --panel: rgba(22, 26, 35, 0.68);
+      --panel-2: rgba(30, 35, 46, 0.82);
+      --line: rgba(237, 238, 242, 0.10);
+      --line-strong: rgba(237, 238, 242, 0.18);
+      --text: #EDEEF2;
+      --muted: #9096A6;
+      --muted-2: #6A7180;
+      --warm: #FF6B4A;
+      --warm-soft: rgba(255, 107, 74, 0.16);
+      --signal: #4C6FFF;
+      --signal-2: #8AA0FF;
+      --signal-soft: rgba(76, 111, 255, 0.16);
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
       --radius: 18px;
+      --display: 'Space Grotesk', sans-serif;
+      --body: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-    }
-    .topbar-notice {
-      background: var(--accent-dark);
-      color: #fff;
-      text-align: center;
-      font-size: 12.5px;
-      padding: 7px 14px;
-      letter-spacing: 0.2px;
+      font-family: var(--body);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 50% -60px, rgba(76, 111, 255, 0.13), transparent 65%),
+        radial-gradient(600px 320px at 88% 12%, rgba(255, 107, 74, 0.07), transparent 60%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -55,427 +61,493 @@
       flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 21px;
-      color: var(--accent-dark);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
       text-decoration: none;
     }
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #16a34a;
-      display: inline-block;
-      box-shadow: 0 0 0 4px #dcfce7;
+      background: var(--ok);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
     }
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 28px;
       align-items: center;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
     }
-    .nav-links a { color: var(--ink); text-decoration: none; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #FFFFFF; }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 14px;
+      gap: 8px;
+      border-radius: 100px;
+      padding: 11px 22px;
+      font-family: var(--body);
+      font-size: 13.5px;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: 0.15s ease;
+      transition: transform 0.25s cubic-bezier(.22,.9,.3,1), box-shadow 0.25s, border-color 0.25s, color 0.25s, background 0.25s;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-sm { padding: 7px 14px; font-size: 13px; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 26px 20px 64px; }
+    .btn-primary {
+      background: var(--warm);
+      color: #181008;
+      box-shadow: 0 8px 24px -8px rgba(255, 107, 74, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(255, 107, 74, 0.7);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover {
+      border-color: var(--signal-2);
+      color: var(--signal-2);
+      transform: translateY(-2px);
+    }
+    .btn-sm { padding: 8px 15px; font-size: 12.5px; }
 
-    /* Hero */
-    .hero {
-      background: var(--hero);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 28px;
-      align-items: center;
-      margin-bottom: 36px;
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
     }
-    .badge {
+
+    /* Intro corta */
+    .intro {
+      padding: 18px 0 32px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--signal-2);
+      margin-bottom: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--signal-2);
+      display: inline-block;
+    }
+    .intro h1 {
+      font-family: var(--display);
+      font-size: clamp(26px, 3.4vw, 40px);
       font-weight: 600;
-      color: var(--accent-dark);
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.08;
-      margin: 0 0 14px;
       letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+      max-width: 640px;
     }
-    .hero p { color: var(--muted); font-size: 15.5px; margin: 0 0 22px; max-width: 470px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .collage {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      grid-template-rows: 170px 170px;
-      gap: 12px;
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 560px;
     }
-    .collage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid rgba(0,0,0,0.06);
+    .intro-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .collage .tall { grid-row: 1 / span 2; }
 
-    .section-title {
+    /* Encabezados de sección */
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin: 34px 0 14px;
       gap: 12px;
       flex-wrap: wrap;
+      margin: 38px 0 16px;
     }
-    .section-title h2 { margin: 0; font-size: 23px; }
-    .muted { color: var(--muted); font-size: 13.5px; }
-    .grid-4 {
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .section-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Tarjetas compactas sin recortar fotos */
+    .sale-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 295px));
+      gap: 16px;
+    }
+    .sold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 14px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-    .featured-sale {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      align-items: stretch;
-      margin-bottom: 28px;
-    }
-    .product-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .item-card {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
     }
-    /* Efecto difuminado tipo Instagram para rellenar bordes sin recortar la foto */
-    .photo-stage {
+    .item-card:hover {
+      background: var(--panel-2);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+    .photo-frame {
       position: relative;
-      height: 275px;
+      height: 195px;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
+      background: #10131B;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #e9e6e0;
+      padding: 8px;
     }
-    .featured-sale .photo-stage {
-      height: 100%;
-      min-height: 320px;
-      border-bottom: none;
-      border-right: 1px solid var(--border);
-    }
-    .photo-stage .bg-blur {
+    .sold-grid .photo-frame { height: 175px; }
+    .photo-frame .bg-blur {
       position: absolute;
       inset: -14px;
       width: calc(100% + 28px);
       height: calc(100% + 28px);
       object-fit: cover;
-      filter: blur(18px) brightness(0.86) saturate(1.1);
+      filter: blur(20px) brightness(0.45) saturate(1.15);
       transform: scale(1.12);
     }
-    .photo-stage .fg-main {
+    .photo-frame .fg-img {
       position: relative;
       z-index: 1;
-      max-width: 92%;
-      max-height: 92%;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      border-radius: 8px;
     }
-    .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .pill {
-      display: inline-block;
+    .item-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
       width: fit-content;
-      margin-bottom: 10px;
-    }
-    .pill-sale { background: var(--ok-bg); color: var(--ok); }
-    .pill-repair { background: var(--warn-bg); color: var(--warn); }
-    .pill-sold { background: #eceae6; color: #4a4742; }
-    .service-code {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 11.5px;
-      padding: 3px 9px;
-      border-radius: 999px;
       margin-bottom: 8px;
     }
-    .price { font-size: 19px; font-weight: 800; color: var(--accent-dark); margin: 8px 0 4px; }
-    .cta-banner {
-      margin-top: 40px;
-      background: var(--accent-dark);
-      color: #fff;
-      border-radius: 22px;
-      padding: 28px 32px;
+    .tag-sale {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+    .tag-sold {
+      background: rgba(237, 238, 242, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .item-title {
+      font-family: var(--display);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0 0 5px;
+      line-height: 1.25;
+    }
+    .item-desc {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+    .price-now {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .price-old {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted-2);
+      text-decoration: line-through;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Bento Grid de Servicios estilo The Experts */
+    .services-bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .service-cell {
+      background: rgba(15, 18, 25, 0.92);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease;
+    }
+    .service-cell:hover {
+      background: rgba(26, 31, 42, 0.95);
+    }
+    .service-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 22px; }
-      .featured-sale { grid-template-columns: 1fr; }
-      .featured-sale .photo-stage { border-right: none; border-bottom: 1px solid var(--border); min-height: 260px; }
+    .service-idx {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted-2);
+      letter-spacing: 0.14em;
+    }
+    .service-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--signal-2);
+      background: var(--signal-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+    .service-name {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+    .service-bottom {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+    }
+    .service-price {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--warm);
+    }
+    .service-time {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="topbar-notice">
-    ControlFix Taller · Controles PS4/PS5/Xbox/Switch + Mantenimiento de PC Escritorio, Portátiles y Tarjetas Gráficas
-  </div>
-
   <header>
     <div class="nav">
       <a class="brand" href="/">
-        <span class="brand-dot"></span>
-        ControlFix
+        <span class="brand-dot" id="status-dot"></span>
+        CONTROLFIX
       </a>
       <div class="nav-links">
-        <a href="/" class="active">Vitrina</a>
-        <a href="#controles">Controles (Venta y Taller)</a>
-        <a href="#servicios">Servicios</a>
-        <a href="/docs" target="_blank">API Docs ↗</a>
+        <a href="#venta" class="active">En venta</a>
+        <a href="#vendidos">Vendidos</a>
+        <a href="#servicios">Precios</a>
+        <a href="/taller">Taller y Seguimiento</a>
       </div>
-      <a href="/taller" class="btn btn-primary btn-sm">🛠️ Recepción y Seguimiento →</a>
+      <a href="/taller" class="btn btn-primary btn-sm">Ir al Taller →</a>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <!-- Intro corta y directa -->
+    <section class="intro">
       <div>
-        <div class="badge" id="api-status-badge">🟢 API Online · Verificando...</div>
-        <h1>Controles, PC y portátiles como nuevos.</h1>
+        <div class="eyebrow" id="api-eyebrow">MEDELLÍN · CONTROLES ORIGINALES &amp; PC</div>
+        <h1>Controles calibrados sin drift y mantenimiento técnico.</h1>
         <p>
-          Compra controles originales revisados en nuestro taller o registra tu control, PC de escritorio, portátil o tarjeta gráfica para diagnóstico técnico, limpieza y cambio de pasta térmica.
+          Compra controles originales verificados al 100% o agenda mantenimiento para controles de consola, PC de escritorio, portátiles y tarjetas gráficas.
         </p>
-        <div class="hero-actions">
-          <a href="#controles" class="btn btn-primary">Ver controles disponibles</a>
-          <a href="/taller" class="btn btn-ghost">Ir a Recepción y Seguimiento →</a>
-        </div>
       </div>
-      <div class="collage">
-        <img class="tall" src="/static/img/hero_berry.jpg" alt="Control DualShock 4 Berry Blue" />
-        <img src="/static/img/carrusel_estacion.jpg" alt="Estación con tapete antiestático" />
-        <img src="/static/img/carrusel_gpu.jpg" alt="Mantenimiento de GPU y PC" />
+      <div class="intro-actions">
+        <a href="#servicios" class="btn btn-ghost btn-sm">Ver precios</a>
+        <a href="/taller" class="btn btn-primary btn-sm">Recepción y Taller →</a>
       </div>
     </section>
 
-    <section id="controles">
-      <div class="section-title">
-        <h2>Disponible para la venta (1)</h2>
-        <span class="muted">Pieza única revisada en banco · Entrega inmediata en Medellín</span>
+    <!-- En venta: tamaño compacto, sin cosas atravesadas al lado -->
+    <section id="venta">
+      <div class="section-head">
+        <h2>Disponible para la venta</h2>
+        <span class="section-meta">01 UNIDAD LISTA · ENTREGA EN MEDELLÍN</span>
       </div>
-
-      <!-- 1 en venta, solo y destacado -->
-      <article class="featured-sale">
-        <div class="photo-stage">
-          <img class="bg-blur" src="/static/img/repair_negro.jpg" alt="" aria-hidden="true" />
-          <img class="fg-main" src="/static/img/repair_negro.jpg" alt="Control Coleccionistas PS4 V1 Jet Black en venta" />
-        </div>
-        <div class="product-body" style="padding:28px;">
-          <span class="pill pill-sale">✅ Disponible para venta · Medellín</span>
-          <h3 style="margin:0 0 10px;font-size:22px;">Control Coleccionistas PS4 V1 (CUH-ZCT1E)</h3>
-          <p class="muted" style="margin:0 0 16px;font-size:14.5px;">
-            Primera edición lanzamiento · Placa <strong>JDM-001</strong> (firmware sep 2013). Estético y funcional 10/10, cero drift (0.000) y prueba 7/7 aprobada con mantenimiento preventivo.
-          </p>
-          <div class="price" style="font-size:24px;margin-top:auto;">
-            $180.000 COP
-            <span style="font-size:14px;color:var(--muted);text-decoration:line-through;font-weight:500;margin-left:8px;">$220.000</span>
+      <div class="sale-grid">
+        <article class="item-card">
+          <div class="photo-frame">
+            <img class="bg-blur" src="/static/img/repair_negro.jpg" alt="" aria-hidden="true" />
+            <img class="fg-img" src="/static/img/repair_negro.jpg" alt="Control Coleccionistas PS4 V1 Jet Black" />
           </div>
-          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="/taller?interes=Control+Coleccionistas+PS4+V1" class="btn btn-primary">Apartar en taller</a>
-            <a href="https://www.facebook.com/marketplace/item/4492586284288937" target="_blank" class="btn btn-ghost">Ver anuncio Marketplace ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="section-title">
-        <h2>Para arreglar en taller (2)</h2>
-        <span class="muted">Equipos en proceso de diagnóstico y calibración</span>
-      </div>
-      <div class="grid-2">
-        <article class="product-card">
-          <div class="photo-stage">
-            <img class="bg-blur" src="/static/img/hero_placa.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/hero_placa.jpg" alt="Control PS4 en diagnóstico de placa" />
-          </div>
-          <div class="product-body">
-            <span class="pill pill-repair">🛠️ Para arreglar · Banco #1</span>
-            <strong style="font-size:17px;">Control PS4 · Diagnóstico de Placa</strong>
-            <p class="muted" style="margin:6px 0 12px;">
-              Revisión electrónica de placa, potenciómetros y limpieza ultrasónica antes de pasar a pruebas 7/7.
+          <div class="item-body">
+            <span class="tag tag-sale">● Disponible</span>
+            <h3 class="item-title">DualShock 4 V1 Coleccionistas (CUH-ZCT1E)</h3>
+            <p class="item-desc">
+              Placa <strong>JDM-001</strong> (sep 2013). Estético y funcional 10/10, cero drift (0.000) y prueba 7/7 aprobada.
             </p>
-            <div class="muted" style="margin-top:auto;font-weight:600;">Estado: En diagnóstico</div>
-            <div style="margin-top:12px;">
-              <a href="/taller" class="btn btn-ghost btn-sm" style="width:100%;">Ver estado en Taller →</a>
+            <div class="price-row">
+              <span class="price-now">$180.000</span>
+              <span class="price-old">$220.000</span>
             </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="photo-stage">
-            <img class="bg-blur" src="/static/img/carrusel_3controles.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/carrusel_3controles.jpg" alt="Control PS4 en banco de pruebas" />
-          </div>
-          <div class="product-body">
-            <span class="pill pill-repair">🛠️ Para arreglar · Banco #2</span>
-            <strong style="font-size:17px;">Control PS4 · Cambio de Análogo / Puerto</strong>
-            <p class="muted" style="margin:6px 0 12px;">
-              En espera de calibración de joysticks, cambio de membrana y prueba de batería en banco de taller.
-            </p>
-            <div class="muted" style="margin-top:auto;font-weight:600;">Estado: Pendiente de reparación</div>
-            <div style="margin-top:12px;">
-              <a href="/taller" class="btn btn-ghost btn-sm" style="width:100%;">Ver estado en Taller →</a>
+            <div class="card-actions">
+              <a href="/taller?interes=Control+Coleccionistas+PS4+V1" class="btn btn-primary btn-sm" style="flex:1;">Apartar</a>
+              <a href="https://www.facebook.com/marketplace/item/4492586284288937" target="_blank" class="btn btn-ghost btn-sm">Anuncio ↗</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Recién vendidos -->
     <section id="vendidos">
-      <div class="section-title">
-        <h2>Vendidos recientemente (5)</h2>
-        <span class="muted">Historial real entregado en Medellín · 100% originales y calibrados</span>
+      <div class="section-head">
+        <h2>Vendidos recientemente</h2>
+        <span class="section-meta">05 ENTREGADOS · 100% ORIGINALES Y CALIBRADOS</span>
       </div>
-      <div class="grid-3">
-        <article class="product-card">
-          <div class="photo-stage">
+      <div class="sold-grid">
+        <article class="item-card">
+          <div class="photo-frame">
             <img class="bg-blur" src="/static/img/repair_rojo.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/repair_rojo.jpg" alt="Control PS4 V2 Crystal Red vendido" />
+            <img class="fg-img" src="/static/img/repair_rojo.jpg" alt="Control PS4 V2 Crystal Red" />
           </div>
-          <div class="product-body">
-            <span class="pill pill-sold">✓ Vendido · $150.000 COP</span>
-            <strong style="font-size:16.5px;">Control PS4 V2 Original · Crystal Red</strong>
-            <p class="muted" style="margin:6px 0 12px;">Edición especial rojo translúcido V2 restaurada y calibrada sin drift.</p>
-            <a href="https://www.facebook.com/marketplace/item/1191988176611641" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Ver historial ↗</a>
+          <div class="item-body">
+            <span class="tag tag-sold">✓ Vendido · $150.000</span>
+            <h3 class="item-title">PS4 V2 · Crystal Red</h3>
+            <p class="item-desc">Edición rojo translúcido V2 restaurada y calibrada sin drift.</p>
+            <a href="https://www.facebook.com/marketplace/item/1191988176611641" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
           </div>
         </article>
 
-        <article class="product-card">
-          <div class="photo-stage">
+        <article class="item-card">
+          <div class="photo-frame">
             <img class="bg-blur" src="/static/img/hero_berry.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/hero_berry.jpg" alt="Control PS4 V2 Berry Blue vendido" />
+            <img class="fg-img" src="/static/img/hero_berry.jpg" alt="Control PS4 V2 Berry Blue" />
           </div>
-          <div class="product-body">
-            <span class="pill pill-sold">✓ Vendido · $150.000 COP</span>
-            <strong style="font-size:16.5px;">Control PS4 V2 Original · Berry Blue</strong>
-            <p class="muted" style="margin:6px 0 12px;">Edición Berry Blue (placa JDM-055), mantenimiento completo y calibración 0.000.</p>
-            <a href="https://www.facebook.com/marketplace/item/1784028565838854" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Ver historial ↗</a>
+          <div class="item-body">
+            <span class="tag tag-sold">✓ Vendido · $150.000</span>
+            <h3 class="item-title">PS4 V2 · Berry Blue</h3>
+            <p class="item-desc">Placa JDM-055, mantenimiento completo y calibración 0.000.</p>
+            <a href="https://www.facebook.com/marketplace/item/1784028565838854" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
           </div>
         </article>
 
-        <article class="product-card">
-          <div class="photo-stage">
+        <article class="item-card">
+          <div class="photo-frame">
             <img class="bg-blur" src="/static/img/sold_tlou.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/sold_tlou.jpg" alt="Control PS4 V2 Jet Black vendido" />
+            <img class="fg-img" src="/static/img/sold_tlou.jpg" alt="Control PS4 V2 Jet Black" />
           </div>
-          <div class="product-body">
-            <span class="pill pill-sold">✓ Vendido · $140.000 COP</span>
-            <strong style="font-size:16.5px;">Control PS4 V2 Original · Jet Black (JDM-055)</strong>
-            <p class="muted" style="margin:6px 0 12px;">Versión V2 original revisada en banco, prueba 7/7 aprobada y entrega en Medellín.</p>
-            <a href="https://www.facebook.com/marketplace/item/2637996646659850" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Ver historial ↗</a>
+          <div class="item-body">
+            <span class="tag tag-sold">✓ Vendido · $140.000</span>
+            <h3 class="item-title">PS4 V2 · Jet Black</h3>
+            <p class="item-desc">Placa JDM-055 revisada en banco y prueba 7/7 aprobada.</p>
+            <a href="https://www.facebook.com/marketplace/item/2637996646659850" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
           </div>
         </article>
 
-        <article class="product-card">
-          <div class="photo-stage">
+        <article class="item-card">
+          <div class="photo-frame">
             <img class="bg-blur" src="/static/img/sold_glacier.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/sold_glacier.jpg" alt="Control PS4 V1 Glacier White vendido" />
+            <img class="fg-img" src="/static/img/sold_glacier.jpg" alt="Control PS4 V1 Glacier White" />
           </div>
-          <div class="product-body">
-            <span class="pill pill-sold">✓ Vendido · $95.000 COP</span>
-            <strong style="font-size:16.5px;">Control PS4 V1 · Glacier White</strong>
-            <p class="muted" style="margin:6px 0 12px;">Blanco original V1 restaurado con limpieza profunda, cambio de batería y prueba completa.</p>
-            <a href="https://www.facebook.com/marketplace/item/1390820003234297" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Ver historial ↗</a>
+          <div class="item-body">
+            <span class="tag tag-sold">✓ Vendido · $95.000</span>
+            <h3 class="item-title">PS4 V1 · Glacier White</h3>
+            <p class="item-desc">Blanco original V1 restaurado con limpieza profunda y batería.</p>
+            <a href="https://www.facebook.com/marketplace/item/1390820003234297" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
           </div>
         </article>
 
-        <article class="product-card">
-          <div class="photo-stage">
+        <article class="item-card">
+          <div class="photo-frame">
             <img class="bg-blur" src="/static/img/sold_uncharted.jpg" alt="" aria-hidden="true" />
-            <img class="fg-main" src="/static/img/sold_uncharted.jpg" alt="Control PS4 V2 Jet Black vendido" />
+            <img class="fg-img" src="/static/img/sold_uncharted.jpg" alt="Control PS4 V2 Jet Black #2" />
           </div>
-          <div class="product-body">
-            <span class="pill pill-sold">✓ Vendido · $120.000 COP</span>
-            <strong style="font-size:16.5px;">Control PS4 V2 Original · Jet Black #2</strong>
-            <p class="muted" style="margin:6px 0 12px;">Segunda unidad V2 (placa JDM-055) calibrada y entregada con garantía funcional.</p>
-            <a href="https://www.facebook.com/marketplace/item/4842259372659723" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Ver historial ↗</a>
+          <div class="item-body">
+            <span class="tag tag-sold">✓ Vendido · $120.000</span>
+            <h3 class="item-title">PS4 V2 · Jet Black #2</h3>
+            <p class="item-desc">Segunda unidad JDM-055 calibrada y entregada con garantía.</p>
+            <a href="https://www.facebook.com/marketplace/item/4842259372659723" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- Precios de los servicios abajo -->
     <section id="servicios">
-      <div class="section-title">
-        <h2>Servicios del taller</h2>
-        <span class="muted">Precios y tiempos cargados desde <code>GET /services</code></span>
+      <div class="section-head">
+        <h2>Precios de servicios</h2>
+        <span class="section-meta">CONTROLES · PC ESCRITORIO · PORTÁTILES · GPU</span>
       </div>
-      <div class="grid-4" id="services-grid"></div>
-    </section>
-
-    <section class="cta-banner">
-      <div>
-        <h2 style="margin:0 0 6px;font-size:22px;">¿Traes un control a revisión o quieres ver tu orden?</h2>
-        <div style="opacity:0.88;font-size:14.5px;">Ingresa al módulo operativo del taller para registrar entradas, consultar por cédula o actualizar diagnósticos.</div>
-      </div>
-      <a href="/taller" class="btn btn-ghost" style="background:#fff;color:var(--accent-dark);">Ir a Recepción y Seguimiento →</a>
+      <div class="services-bento" id="services-grid"></div>
     </section>
   </main>
 
@@ -484,23 +556,29 @@
       try {
         const rh = await fetch('/health');
         const dh = await rh.json();
-        document.getElementById('api-status-badge').textContent = dh.status === 'ok'
-          ? '🟢 API Online · Conectada a MongoDB Atlas'
-          : '🟡 API con advertencia';
-
+        if (dh.status !== 'ok') {
+          document.getElementById('status-dot').style.background = '#FBBF24';
+        }
         const rs = await fetch('/services');
         const services = await rs.json();
-        document.getElementById('services-grid').innerHTML = services.map(s => `
-          <div class="card">
-            <span class="service-code">${s.code}</span>
-            <div style="font-weight:700;font-size:15px;">${s.name}</div>
-            <div class="price">$${Number(s.price_cop).toLocaleString('es-CO')} COP</div>
-            <div class="muted" style="margin-bottom:12px;">Tiempo estimado: ${s.estimated_hours}h</div>
-            <a href="/taller?servicio=${encodeURIComponent(s.code)}" class="btn btn-ghost btn-sm">Solicitar servicio →</a>
+        document.getElementById('services-grid').innerHTML = services.map((s, idx) => `
+          <div class="service-cell">
+            <div class="service-top">
+              <span class="service-idx">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="service-code">${s.code}</span>
+            </div>
+            <h3 class="service-name">${s.name}</h3>
+            <div class="service-bottom">
+              <div>
+                <div class="service-price">$${Number(s.price_cop).toLocaleString('es-CO')}</div>
+                <div class="service-time">Entrega est. ${s.estimated_hours}h</div>
+              </div>
+              <a href="/taller?servicio=${encodeURIComponent(s.code)}" class="btn btn-ghost btn-sm">Agendar →</a>
+            </div>
           </div>
         `).join('');
       } catch {
-        document.getElementById('api-status-badge').textContent = '🔴 Sin conexión con la API';
+        document.getElementById('status-dot').style.background = '#EF4444';
       }
     }
     loadPublicData();

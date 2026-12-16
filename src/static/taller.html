@@ -3,51 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ControlFix · Recepción y Seguimiento de Taller</title>
+  <title>ControlFix · Taller, Reparación y Seguimiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f7;
-      --card: #ffffff;
-      --ink: #171717;
-      --muted: #66635e;
-      --accent: #0f3d91;
-      --accent-dark: #0a2a66;
-      --accent-soft: #e9f0ff;
-      --ok: #157347;
-      --ok-bg: #e7f6ee;
-      --warn: #9a5b00;
-      --warn-bg: #fff4e0;
-      --err: #b02a37;
-      --err-bg: #fdebec;
-      --border: #e6e2dc;
+      --bg: #0B0D12;
+      --panel: rgba(22, 26, 35, 0.70);
+      --panel-2: rgba(30, 35, 46, 0.84);
+      --line: rgba(237, 238, 242, 0.10);
+      --line-strong: rgba(237, 238, 242, 0.18);
+      --text: #EDEEF2;
+      --muted: #9096A6;
+      --muted-2: #6A7180;
+      --warm: #FF6B4A;
+      --warm-soft: rgba(255, 107, 74, 0.16);
+      --signal: #4C6FFF;
+      --signal-2: #8AA0FF;
+      --signal-soft: rgba(76, 111, 255, 0.16);
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --err: #F87171;
+      --err-soft: rgba(248, 113, 113, 0.14);
       --radius: 18px;
+      --display: 'Space Grotesk', sans-serif;
+      --body: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-    }
-    .topbar-notice {
-      background: var(--accent-dark);
-      color: #fff;
-      text-align: center;
-      font-size: 12.5px;
-      padding: 7px 14px;
+      font-family: var(--body);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 50% -60px, rgba(76, 111, 255, 0.13), transparent 65%),
+        radial-gradient(600px 320px at 12% 18%, rgba(255, 107, 74, 0.06), transparent 60%);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -55,110 +64,248 @@
       flex-wrap: wrap;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 21px;
-      color: var(--accent-dark);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
       text-decoration: none;
     }
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #16a34a;
-      display: inline-block;
-      box-shadow: 0 0 0 4px #dcfce7;
+      background: var(--ok);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
     }
-    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; font-weight: 600; }
-    .nav-links a { color: var(--ink); text-decoration: none; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: #FFFFFF; }
     .search-box {
       display: flex;
       align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: rgba(22, 26, 35, 0.85);
+      border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       gap: 8px;
-      min-width: 240px;
+      min-width: 230px;
     }
-    .search-box input { border: none; background: transparent; outline: none; font-size: 13.5px; width: 100%; }
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: var(--text);
+      font-size: 13px;
+      width: 100%;
+    }
+    .search-box input::placeholder { color: var(--muted-2); }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border-radius: 999px;
+      border-radius: 100px;
       padding: 10px 20px;
-      font-size: 14px;
+      font-family: var(--body);
+      font-size: 13.5px;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
       text-decoration: none;
-      transition: 0.15s ease;
+      transition: transform 0.2s ease, border-color 0.2s, color 0.2s, background 0.2s;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--border); }
-    .btn-sm { padding: 6px 13px; font-size: 12.5px; }
-    .btn-danger { background: var(--err-bg); color: var(--err); border-color: #f5c2c7; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+    .btn-primary {
+      background: var(--warm);
+      color: #181008;
+      box-shadow: 0 8px 22px -8px rgba(255, 107, 74, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover { border-color: var(--signal-2); color: var(--signal-2); }
+    .btn-danger {
+      background: var(--err-soft);
+      color: var(--err);
+      border-color: rgba(248, 113, 113, 0.28);
+    }
+    .btn-sm { padding: 7px 14px; font-size: 12.5px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 30px 24px 72px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--signal-2);
+      margin-bottom: 6px;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--signal-2); }
     .page-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
-    .page-head h1 { margin: 0; font-size: 28px; }
-    .muted { color: var(--muted); font-size: 13.5px; }
+    .page-head h1 {
+      font-family: var(--display);
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .section-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Equipos para arreglar / en alistamiento en taller (compactos, sin recortar) */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .bench-card {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-frame {
+      position: relative;
+      height: 170px;
+      overflow: hidden;
+      background: #10131B;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .photo-frame .bg-blur {
+      position: absolute;
+      inset: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      object-fit: cover;
+      filter: blur(18px) brightness(0.45) saturate(1.1);
+      transform: scale(1.12);
+    }
+    .photo-frame .fg-img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .bench-body { padding: 13px 15px 15px; }
+    .bench-title {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 6px 0 4px;
+    }
+
+    /*Recepción y Órdenes*/
     .workspace {
       display: grid;
-      grid-template-columns: 390px 1fr;
-      gap: 20px;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
       align-items: start;
+      margin-bottom: 30px;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 20px;
     }
-    label { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
     input, select, textarea {
       width: 100%;
       padding: 9px 12px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line-strong);
       border-radius: 10px;
       font-size: 13.5px;
-      font-family: inherit;
-      background: #fff;
+      font-family: var(--body);
+      background: rgba(11, 13, 18, 0.78);
+      color: var(--text);
     }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--signal-2);
+    }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .alert { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; }
-    .alert.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #b7e4c7; }
-    .alert.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid #f5c2c7; }
+    .alert.ok { display: block; background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .alert.err { display: block; background: var(--err-soft); color: var(--err); border: 1px solid rgba(248, 113, 113, 0.3); }
     .pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--signal-soft);
+      color: var(--signal-2);
+      border: 1px solid rgba(138, 160, 255, 0.25);
     }
-    .pill.listo, .pill.entregado { background: var(--ok-bg); color: var(--ok); }
-    .pill.en_diagnostico, .pill.en_reparacion { background: var(--warn-bg); color: var(--warn); }
+    .pill.listo, .pill.entregado { background: var(--ok-soft); color: var(--ok); border-color: rgba(52, 211, 153, 0.3); }
+    .pill.en_diagnostico, .pill.en_reparacion, .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(251, 191, 36, 0.3); }
     .order-item {
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
-      background: #fff;
+      background: rgba(11, 13, 18, 0.55);
     }
     .order-head {
       display: flex;
@@ -176,28 +323,27 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 900px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
+
+    /* Carrusel glass oscuro sin recortar fotos */
     .carousel-card {
-      background: #f3f0ec;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      margin-bottom: 24px;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
     }
     .carousel-stage {
       position: relative;
-      background: #e6e2dc;
-      border-radius: 18px;
+      background: #0F131C;
+      border-radius: 14px;
       overflow: hidden;
-      height: 390px;
+      height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
     }
     .carousel-stage .bg-blur {
       position: absolute;
@@ -205,91 +351,91 @@
       width: calc(100% + 32px);
       height: calc(100% + 32px);
       object-fit: cover;
-      filter: blur(22px) brightness(0.88) saturate(1.1);
+      filter: blur(24px) brightness(0.42) saturate(1.15);
       transform: scale(1.12);
     }
     .carousel-stage .fg-main {
       position: relative;
       z-index: 1;
-      max-width: 92%;
-      max-height: 90%;
+      max-width: 94%;
+      max-height: 92%;
       object-fit: contain;
-      border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      border-radius: 10px;
     }
     .carousel-btn {
       position: absolute;
       z-index: 2;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255,255,255,0.95);
-      border: 1px solid var(--border);
-      width: 40px;
-      height: 40px;
+      background: rgba(22, 26, 35, 0.85);
+      border: 1px solid var(--line-strong);
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 19px;
       cursor: pointer;
-      color: var(--ink);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+      color: #FFFFFF;
     }
-    .carousel-btn.prev { left: 14px; }
-    .carousel-btn.next { right: 14px; }
+    .carousel-btn:hover { border-color: var(--signal-2); color: var(--signal-2); }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
     .carousel-caption {
       position: absolute;
       z-index: 2;
-      bottom: 14px;
-      left: 14px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 12.5px;
     }
     .carousel-thumbs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
     .carousel-thumbs img {
-      width: 96px;
-      height: 62px;
-      object-fit: cover;
-      border-radius: 10px;
+      width: 86px;
+      height: 56px;
+      object-fit: contain;
+      background: #0F131C;
+      border-radius: 8px;
       cursor: pointer;
-      opacity: 0.6;
-      border: 2px solid transparent;
+      opacity: 0.55;
+      border: 1px solid var(--line);
+      padding: 2px;
     }
-    .carousel-thumbs img.active { opacity: 1; border-color: var(--accent); }
+    .carousel-thumbs img.active { opacity: 1; border-color: var(--warm); }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar-notice">
-    ControlFix Taller · Módulo operativo protegido con JWT · Consulta por cédula o número de orden
-  </div>
-
   <header>
     <div class="nav">
       <a class="brand" href="/">
         <span class="brand-dot"></span>
-        ControlFix
+        CONTROLFIX
       </a>
       <div class="nav-links">
-        <a href="/">← Vitrina y Servicios</a>
-        <a href="/taller" class="active">Recepción y Seguimiento</a>
-        <a href="/docs" target="_blank">API Docs ↗</a>
+        <a href="/">← Vitrina</a>
+        <a href="#recepcion" class="active">Recepción y Órdenes</a>
+        <a href="#en-banco">Para arreglar</a>
+        <a href="#galeria">Banco de trabajo</a>
       </div>
       <div class="search-box">
         <span>🔍</span>
         <input id="quick-search" type="text" placeholder="Buscar por cédula u orden..." />
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <span id="session-badge" class="pill" style="background:#eee;color:#444;">Sin sesión</span>
+        <span id="session-badge" class="pill">Sin sesión</span>
         <button id="btn-logout" class="btn btn-ghost btn-sm" style="display:none;" onclick="logout()">Salir</button>
       </div>
     </div>
@@ -298,33 +444,19 @@
   <main class="container">
     <div class="page-head">
       <div>
-        <h1>Recepción y Seguimiento de Procesos</h1>
-        <div class="muted">Controles de consola, PC de escritorio, portátiles y GPUs · Registra entradas o consulta tus órdenes con JWT.</div>
+        <div class="eyebrow">TALLER TÉCNICO · SEGUIMIENTO</div>
+        <h1>Recepción, reparación y órdenes en curso</h1>
       </div>
       <a href="/" class="btn btn-ghost btn-sm">← Volver a Vitrina</a>
     </div>
 
-    <section class="carousel-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
-        <strong>🔧 Nuestro banco de trabajo (tapete antiestático, calibración, PC y GPUs)</strong>
-        <span class="muted" id="carousel-counter">1 / 6</span>
-      </div>
-      <div class="carousel-stage">
-        <img class="bg-blur" id="carousel-bg" src="/static/img/carrusel_estacion.jpg" alt="" aria-hidden="true" />
-        <img class="fg-main" id="carousel-main" src="/static/img/carrusel_estacion.jpg" alt="Estación de trabajo ControlFix" />
-        <button class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Anterior">‹</button>
-        <button class="carousel-btn next" onclick="moveSlide(1)" aria-label="Siguiente">›</button>
-        <div class="carousel-caption" id="carousel-caption">Estación técnica con tapete antiestático y control en revisión</div>
-      </div>
-      <div class="carousel-thumbs" id="carousel-thumbs"></div>
-    </section>
-
-    <div class="workspace">
+    <!-- Recepción y seguimiento (JWT) -->
+    <section id="recepcion" class="workspace">
       <div class="card">
         <div class="auth-bar">
           <div>
-            <strong>1. Acceso rápido (JWT)</strong>
-            <div class="muted">Elige un rol para probar:</div>
+            <strong style="font-family:var(--display);">1. Acceso taller / cliente</strong>
+            <div class="muted">Inicia sesión para crear o consultar:</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn btn-ghost btn-sm" onclick="demoLogin('cliente@controlfix.co')">👤 Cliente</button>
@@ -332,7 +464,7 @@
           </div>
         </div>
 
-        <strong>2. Registrar entrada de control</strong>
+        <strong style="font-family:var(--display);">2. Registrar entrada de equipo</strong>
         <form id="order-form" onsubmit="crearOrden(event)">
           <div class="row-2">
             <div>
@@ -362,7 +494,7 @@
             </div>
             <div>
               <label>Modelo / Color</label>
-              <input id="f-model" required placeholder="DualShock 4 / RTX 3060 / Laptop" />
+              <input id="f-model" required placeholder="DualShock 4 / RTX / Laptop" />
             </div>
           </div>
           <div class="row-2">
@@ -378,16 +510,16 @@
               </select>
             </div>
             <div>
-              <label>Prioridad (Strategy)</label>
+              <label>Prioridad</label>
               <select id="f-type">
                 <option value="regular">Regular (máx. 2)</option>
                 <option value="express">Express (máx. 1)</option>
               </select>
             </div>
           </div>
-          <label>Falla reportada</label>
-          <textarea id="f-problem" rows="2" required placeholder="Drift en joystick izquierdo / placa JDM-001"></textarea>
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">Registrar entrada (POST /orders)</button>
+          <label>Falla o solicitud</label>
+          <textarea id="f-problem" rows="2" required placeholder="Drift en joystick izquierdo / cambio de pasta térmica"></textarea>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;">Registrar orden</button>
         </form>
         <div id="form-msg" class="alert"></div>
       </div>
@@ -395,14 +527,77 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
           <div>
-            <strong>Órdenes en taller</strong>
-            <div class="muted" id="orders-subtitle">Inicia sesión arriba como Cliente o Técnico para consultar.</div>
+            <strong style="font-family:var(--display);font-size:17px;">Órdenes registradas</strong>
+            <div class="muted" id="orders-subtitle">Selecciona Cliente o Técnico a la izquierda para ver las órdenes.</div>
           </div>
           <button class="btn btn-ghost btn-sm" onclick="cargarOrdenes()">↻ Actualizar</button>
         </div>
         <div id="orders-list"></div>
       </div>
-    </div>
+    </section>
+
+    <!-- Movido desde página 1: Equipos para arreglar / en alistamiento en taller -->
+    <section id="en-banco">
+      <div class="section-head">
+        <h2>Equipos en banco · Para arreglar y alistamiento</h2>
+        <span class="section-meta">EN PROCESO ANTES DE PASAR A VITRINA</span>
+      </div>
+      <div class="bench-grid">
+        <article class="bench-card">
+          <div class="photo-frame">
+            <img class="bg-blur" src="/static/img/hero_controles.jpg" alt="" aria-hidden="true" />
+            <img class="fg-img" src="/static/img/hero_controles.jpg" alt="DualShock 4 Azul Oscuro en alistamiento" />
+          </div>
+          <div class="bench-body">
+            <span class="pill warn">● Recién llegado · Alistamiento</span>
+            <h3 class="bench-title">DualShock 4 · Azul Oscuro (Midnight Blue)</h3>
+            <p class="muted" style="margin:0;">Pendiente de ingreso a revisión, limpieza interna y calibración 0.000 antes de montar a venta.</p>
+          </div>
+        </article>
+
+        <article class="bench-card">
+          <div class="photo-frame">
+            <img class="bg-blur" src="/static/img/hero_placa.jpg" alt="" aria-hidden="true" />
+            <img class="fg-img" src="/static/img/hero_placa.jpg" alt="Control PS4 en diagnóstico de placa" />
+          </div>
+          <div class="bench-body">
+            <span class="pill warn">🛠️ Banco #1 · En diagnóstico</span>
+            <h3 class="bench-title">Control PS4 · Diagnóstico de Placa</h3>
+            <p class="muted" style="margin:0;">Revisión electrónica de placa, potenciómetros y limpieza antes de pruebas 7/7.</p>
+          </div>
+        </article>
+
+        <article class="bench-card">
+          <div class="photo-frame">
+            <img class="bg-blur" src="/static/img/carrusel_3controles.jpg" alt="" aria-hidden="true" />
+            <img class="fg-img" src="/static/img/carrusel_3controles.jpg" alt="Controles PS4 en banco de reparación" />
+          </div>
+          <div class="bench-body">
+            <span class="pill warn">🛠️ Banco #2 · Para arreglar</span>
+            <h3 class="bench-title">Control PS4 · Cambio de Análogo / Puerto</h3>
+            <p class="muted" style="margin:0;">En espera de calibración de joysticks, membrana y prueba de batería.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galería / Carrusel del banco de trabajo -->
+    <section id="galeria">
+      <div class="section-head">
+        <h2>Nuestro banco de trabajo</h2>
+        <span class="section-meta" id="carousel-counter">01 / 10</span>
+      </div>
+      <div class="carousel-card">
+        <div class="carousel-stage">
+          <img class="bg-blur" id="carousel-bg" src="/static/img/carrusel_estacion.jpg" alt="" aria-hidden="true" />
+          <img class="fg-main" id="carousel-main" src="/static/img/carrusel_estacion.jpg" alt="Banco de trabajo ControlFix" />
+          <button class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Anterior">‹</button>
+          <button class="carousel-btn next" onclick="moveSlide(1)" aria-label="Siguiente">›</button>
+          <div class="carousel-caption" id="carousel-caption">Estación técnica con tapete antiestático y control abierto</div>
+        </div>
+        <div class="carousel-thumbs" id="carousel-thumbs"></div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -424,14 +619,12 @@
       const badge = document.getElementById('session-badge');
       const btnOut = document.getElementById('btn-logout');
       if (token) {
-        badge.textContent = `${userRole.toUpperCase()} · ${userEmail}`;
-        badge.style.background = '#e7f6ee';
-        badge.style.color = '#157347';
+        badge.textContent = `${userRole} · ${userEmail}`;
+        badge.className = 'pill listo';
         btnOut.style.display = 'inline-flex';
       } else {
         badge.textContent = 'Sin sesión';
-        badge.style.background = '#eee';
-        badge.style.color = '#444';
+        badge.className = 'pill';
         btnOut.style.display = 'none';
       }
     }
@@ -443,7 +636,7 @@
       localStorage.removeItem('cf_email');
       updateAuthUI();
       document.getElementById('orders-list').innerHTML = '';
-      document.getElementById('orders-subtitle').textContent = 'Inicia sesión arriba como Cliente o Técnico para consultar.';
+      document.getElementById('orders-subtitle').textContent = 'Selecciona Cliente o Técnico a la izquierda para ver las órdenes.';
     }
 
     async function demoLogin(email) {
@@ -492,14 +685,14 @@
       const box = document.getElementById('orders-list');
       const sub = document.getElementById('orders-subtitle');
       if (!token) {
-        box.innerHTML = '<div class="muted">Haz clic en <strong>👤 Cliente</strong> o <strong>🛠️ Técnico</strong> para cargar las órdenes.</div>';
+        box.innerHTML = '<div class="muted">Haz clic en <strong>👤 Cliente</strong> o <strong>🛠️ Técnico</strong> para consultar tus órdenes activas.</div>';
         return;
       }
       const q = document.getElementById('quick-search').value.trim();
       const url = q && /^\d+$/.test(q) ? `/orders?cedula=${encodeURIComponent(q)}` : '/orders';
       const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
       if (!r.ok) {
-        box.innerHTML = '<div class="muted">Sesión expirada. Vuelve a iniciar sesión arriba.</div>';
+        box.innerHTML = '<div class="muted">Sesión expirada. Vuelve a iniciar sesión.</div>';
         return;
       }
       let orders = await r.json();
@@ -510,28 +703,28 @@
           o.cedula.includes(q)
         );
       }
-      sub.textContent = `Mostrando ${orders.length} orden(es) · Rol actual: ${userRole}`;
+      sub.textContent = `${orders.length} orden(es) · Rol: ${userRole}`;
       if (!orders.length) {
-        box.innerHTML = '<div class="muted">No hay órdenes registradas todavía. Crea una en el formulario de la izquierda.</div>';
+        box.innerHTML = '<div class="muted">No hay órdenes activas registradas en este momento.</div>';
         return;
       }
       box.innerHTML = orders.map(o => `
         <div class="order-item">
           <div class="order-head">
             <div>
-              <strong>${o.order_number}</strong> · ${o.console} (${o.controller_model})
+              <strong style="color:#fff;">${o.order_number}</strong> · ${o.console} (${o.controller_model})
               <div class="muted">Cliente: ${o.client_name} · CC ${o.cedula} · Servicio: ${o.service_code}</div>
             </div>
             <span class="pill ${o.status}">${o.status}</span>
           </div>
-          <div style="font-size:13.5px;margin:6px 0;">
-            <strong>Falla:</strong> ${o.problem_reported}<br/>
+          <div style="font-size:13px;margin:6px 0;color:var(--text);">
+            <strong>Solicitud:</strong> ${o.problem_reported}<br/>
             <strong>Diagnóstico:</strong> ${o.diagnosis}
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
             ${userRole === 'tecnico' ? `
               <input id="diag-${o.order_number}" placeholder="Nuevo diagnóstico..." style="max-width:210px;padding:6px 10px;" />
-              <select id="st-${o.order_number}" style="max-width:145px;padding:6px 10px;">
+              <select id="st-${o.order_number}" style="max-width:150px;padding:6px 10px;">
                 <option value="recibido" ${o.status==='recibido'?'selected':''}>recibido</option>
                 <option value="en_diagnostico" ${o.status==='en_diagnostico'?'selected':''}>en_diagnostico</option>
                 <option value="en_reparacion" ${o.status==='en_reparacion'?'selected':''}>en_reparacion</option>
@@ -540,7 +733,7 @@
               </select>
               <button class="btn btn-primary btn-sm" onclick="actualizarOrden('${o.order_number}')">Guardar</button>
             ` : ''}
-            <button class="btn btn-danger btn-sm" onclick="eliminarOrden('${o.order_number}')">Cancelar orden</button>
+            <button class="btn btn-danger btn-sm" onclick="eliminarOrden('${o.order_number}')">Cancelar</button>
           </div>
         </div>
       `).join('');
@@ -568,7 +761,7 @@
         headers: { Authorization: `Bearer ${token}` },
       });
       if (r.status === 204) {
-        showMsg(`Orden ${orderNumber} eliminada (HTTP 204).`, true);
+        showMsg(`Orden ${orderNumber} cancelada (HTTP 204).`, true);
         cargarOrdenes();
       } else {
         const d = await r.json();
@@ -599,7 +792,7 @@
       document.getElementById('carousel-bg').src = s.src;
       document.getElementById('carousel-main').src = s.src;
       document.getElementById('carousel-caption').textContent = s.cap;
-      document.getElementById('carousel-counter').textContent = `${slideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('carousel-counter').textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
       document.getElementById('carousel-thumbs').innerHTML = SLIDES.map((it, i) => `
         <img src="${it.src}" class="${i === slideIdx ? 'active' : ''}" onclick="goSlide(${i})" alt="${it.cap}" />
       `).join('');
