@@ -10,10 +10,10 @@ from security import hash_password
 SERVICES = [
     {"code": "DRIFT", "name": "Cambio de potenciómetro / módulo anti-drift", "price_cop": 55000, "estimated_hours": 24},
     {"code": "USBC", "name": "Cambio de puerto de carga USB-C", "price_cop": 65000, "estimated_hours": 24},
-    {"code": "BOTON", "name": "Reparación de gatillos R2/L2 o botones", "price_cop": 40000, "estimated_hours": 12},
+    {"code": "BOTON", "name": "Reparación de gatillos R2/L2 o botones", "price_cop": 50000, "estimated_hours": 12},
     {"code": "MANT", "name": "Limpieza interna y mantenimiento de control", "price_cop": 35000, "estimated_hours": 12},
-    {"code": "PC_MANT", "name": "Mantenimiento PC Escritorio / Portátil + pasta térmica", "price_cop": 70000, "estimated_hours": 24},
-    {"code": "GPU_MANT", "name": "Mantenimiento y cambio de pasta térmica GPU", "price_cop": 85000, "estimated_hours": 24},
+    {"code": "PC_MANT", "name": "Mantenimiento PC Escritorio / Portátil + pasta térmica", "price_cop": 140000, "estimated_hours": 24},
+    {"code": "GPU_MANT", "name": "Mantenimiento y cambio de pasta térmica GPU", "price_cop": 150000, "estimated_hours": 24},
 ]
 
 
