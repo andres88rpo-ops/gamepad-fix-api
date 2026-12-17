@@ -13,14 +13,14 @@ from fastapi.staticfiles import StaticFiles
 import settings
 from db import get_db
 from google_oauth import GoogleAuthError, build_google_login_url, exchange_code_for_user, verify_google_id_token
-from models import GoogleTokenIn, OrderCreate, OrderUpdate
+from models import EstadoProducto, GoogleTokenIn, OrderCreate, OrderUpdate, ProductCreate, ProductUpdate, ServiceCreate
 from security import TokenAbsent, TokenExpired, TokenInvalid, create_access_token, decode_token, verify_password
 from seed import ensure_seed
 from service import ConflictError, ForbiddenError, NotFoundError, OrdersRepo, RepairService
 
 app = FastAPI(
     title="ControlFix API · Reparación de Controles",
-    description="Registro de entrada, diagnóstico, estado, número de orden y cédula para controles de consolas.",
+    description="Registro de entrada, diagnóstico, estado, número de orden y catálogo dinámico de servicios y productos.",
     version="1.0.0",
 )
 
@@ -46,6 +46,7 @@ def home():
 @app.get("/taller", include_in_schema=False)
 def taller_page():
     return FileResponse(os.path.join(STATIC_DIR, "taller.html"))
+
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token", auto_error=False)
 
@@ -73,11 +74,93 @@ def health():
     return {"status": "ok"}
 
 
+# --- Catálogo de Servicios ---
 @app.get("/services", summary="[PÚBLICO] Catálogo de reparaciones disponibles", tags=["catálogo"])
 def list_services(service: RepairService = Depends(get_service)):
     return service.list_services()
 
 
+@app.post("/services", status_code=status.HTTP_201_CREATED, summary="[PROTEGIDO · SOLO TÉCNICO] Crear o actualizar servicio", tags=["catálogo"])
+def create_or_update_service(
+    data: ServiceCreate,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        return service.save_service(data, user=user)
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.delete("/services/{code}", status_code=status.HTTP_204_NO_CONTENT, summary="[PROTEGIDO · SOLO TÉCNICO] Eliminar servicio", tags=["catálogo"])
+def delete_service(
+    code: str,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        service.delete_service(code, user=user)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+# --- Catálogo de Productos (Vitrina) ---
+@app.get("/products", summary="[PÚBLICO] Listar productos en venta y vendidos", tags=["productos"])
+def list_products(
+    status_filter: EstadoProducto | None = Query(default=None, alias="status", description="Filtrar por disponible o vendido"),
+    service: RepairService = Depends(get_service),
+):
+    return service.list_products(status=status_filter)
+
+
+@app.post("/products", status_code=status.HTTP_201_CREATED, summary="[PROTEGIDO · SOLO TÉCNICO] Agregar nuevo producto a vitrina", tags=["productos"])
+def create_product(
+    data: ProductCreate,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        return service.create_product(data, user=user)
+    except ConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.patch("/products/{product_id}", summary="[PROTEGIDO · SOLO TÉCNICO] Actualizar producto (precio, estado, foto)", tags=["productos"])
+def update_product(
+    product_id: str,
+    data: ProductUpdate,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        return service.update_product(product_id, data, user=user)
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+@app.delete("/products/{product_id}", status_code=status.HTTP_204_NO_CONTENT, summary="[PROTEGIDO · SOLO TÉCNICO] Eliminar producto", tags=["productos"])
+def delete_product(
+    product_id: str,
+    user: dict = Depends(get_current_user),
+    service: RepairService = Depends(get_service),
+):
+    try:
+        service.delete_product(product_id, user=user)
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+    except NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+
+# --- Autenticación ---
 @app.post("/token", summary="[PÚBLICO] Iniciar sesión y obtener JWT", tags=["auth"])
 def login(form: OAuth2PasswordRequestForm = Depends()):
     database = get_db()
@@ -136,6 +219,7 @@ def google_id_token_login(data: GoogleTokenIn):
     return _upsert_google_user_and_issue_jwt(google_user)
 
 
+# --- Órdenes ---
 @app.post("/orders", status_code=status.HTTP_201_CREATED, summary="[PROTEGIDO · JWT] Registrar entrada de control", tags=["órdenes"])
 def create_order(
     data: OrderCreate,
