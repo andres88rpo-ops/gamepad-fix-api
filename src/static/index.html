@@ -3,7 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ControlFix · Venta y Mantenimiento de Controles &amp; PC</title>
+  <title>ControlFix · Venta y Mantenimiento de Controles &amp; PC en Medellín</title>
+  <meta name="description" content="Reparación de controles PS4, PS5, Xbox y Nintendo Switch en Medellín. Eliminación de drift, calibración 0.000 y mantenimiento de PC, portátiles y GPU." />
+  <meta name="keywords" content="reparacion controles ps4 medellin, drift joystick, control ps4 original, mantenimiento pc medellin, controlfix" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://gamepad-fix-api.vercel.app/" />
+
+  <!-- Open Graph (vista previa en WhatsApp, Facebook, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ControlFix · Controles Originales y Mantenimiento Técnico en Medellín" />
+  <meta property="og:description" content="Compra controles originales calibrados sin drift y agenda mantenimiento de controles, PC de escritorio, portátiles y GPU." />
+  <meta property="og:url" content="https://gamepad-fix-api.vercel.app/" />
+  <meta property="og:image" content="https://gamepad-fix-api.vercel.app/static/img/hero_berry.jpg" />
+
+  <!-- Datos estructurados SEO (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ControlFix",
+    "description": "Venta y reparación de controles PS4, PS5, Xbox, Switch y mantenimiento de PC y GPU en Medellín.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Medellín",
+      "addressRegion": "Antioquia",
+      "addressCountry": "CO"
+    },
+    "url": "https://gamepad-fix-api.vercel.app/"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -476,7 +505,7 @@
       </div>
     </section>
 
-    <!-- En venta (dinámico desde GET /products?status=disponible) -->
+    <!-- En venta (dinámico desde GET /products) -->
     <section id="venta">
       <div class="section-head">
         <h2>Disponible para la venta</h2>
@@ -485,7 +514,7 @@
       <div class="sale-grid" id="sale-grid"></div>
     </section>
 
-    <!-- Recién vendidos (dinámico desde GET /products?status=vendido) -->
+    <!-- Recién vendidos (dinámico desde GET /products) -->
     <section id="vendidos">
       <div class="section-head">
         <h2>Vendidos recientemente</h2>
@@ -509,13 +538,13 @@
       const priceNow = `$${Number(p.price_cop).toLocaleString('es-CO')}`;
       const priceOld = p.old_price_cop ? `<span class="price-old">$${Number(p.old_price_cop).toLocaleString('es-CO')}</span>` : '';
       const extBtn = p.external_url
-        ? `<a href="${p.external_url}" target="_blank" class="btn btn-ghost btn-sm">Anuncio ↗</a>`
+        ? `<a href="${p.external_url}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Anuncio ↗</a>`
         : '';
       return `
         <article class="item-card">
           <div class="photo-frame">
-            <img class="bg-blur" src="${p.image_url}" alt="" aria-hidden="true" />
-            <img class="fg-img" src="${p.image_url}" alt="${p.title}" />
+            <img class="bg-blur" src="${p.image_url}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <img class="fg-img" src="${p.image_url}" alt="${p.title}" loading="lazy" decoding="async" />
           </div>
           <div class="item-body">
             <span class="tag tag-sale">● Disponible</span>
@@ -537,13 +566,13 @@
     function renderSoldCard(p) {
       const price = `$${Number(p.price_cop).toLocaleString('es-CO')}`;
       const extBtn = p.external_url
-        ? `<a href="${p.external_url}" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>`
+        ? `<a href="${p.external_url}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>`
         : '';
       return `
         <article class="item-card">
           <div class="photo-frame">
-            <img class="bg-blur" src="${p.image_url}" alt="" aria-hidden="true" />
-            <img class="fg-img" src="${p.image_url}" alt="${p.title}" />
+            <img class="bg-blur" src="${p.image_url}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <img class="fg-img" src="${p.image_url}" alt="${p.title}" loading="lazy" decoding="async" />
           </div>
           <div class="item-body">
             <span class="tag tag-sold">✓ Vendido · ${price}</span>
