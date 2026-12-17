@@ -3,32 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ControlFix · Taller, Reparación y Seguimiento</title>
+  <title>ControlFix · Taller y Seguimiento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0B0D12;
-      --panel: rgba(22, 26, 35, 0.70);
-      --panel-2: rgba(30, 35, 46, 0.84);
-      --line: rgba(237, 238, 242, 0.10);
-      --line-strong: rgba(237, 238, 242, 0.18);
+      --panel: rgba(22, 26, 35, 0.78);
+      --line: rgba(237, 238, 242, 0.12);
       --text: #EDEEF2;
       --muted: #9096A6;
-      --muted-2: #6A7180;
       --warm: #FF6B4A;
-      --warm-soft: rgba(255, 107, 74, 0.16);
       --signal: #4C6FFF;
       --signal-2: #8AA0FF;
-      --signal-soft: rgba(76, 111, 255, 0.16);
       --ok: #34D399;
-      --ok-soft: rgba(52, 211, 153, 0.14);
-      --warn: #FBBF24;
-      --warn-soft: rgba(251, 191, 36, 0.14);
       --err: #F87171;
-      --err-soft: rgba(248, 113, 113, 0.14);
-      --radius: 18px;
+      --radius: 16px;
       --display: 'Space Grotesk', sans-serif;
       --body: 'Inter', sans-serif;
       --mono: 'JetBrains Mono', monospace;
@@ -38,772 +29,383 @@
       margin: 0;
       font-family: var(--body);
       background-color: var(--bg);
-      background-image:
-        radial-gradient(900px 420px at 50% -60px, rgba(76, 111, 255, 0.13), transparent 65%),
-        radial-gradient(600px 320px at 12% 18%, rgba(255, 107, 74, 0.06), transparent 60%);
+      background-image: radial-gradient(800px 380px at 50% -40px, rgba(76, 111, 255, 0.12), transparent 65%);
       color: var(--text);
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(9, 11, 16, 0.82);
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 1200px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       font-family: var(--display);
       font-weight: 700;
-      font-size: 19px;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
+      font-size: 18px;
+      color: #fff;
       text-decoration: none;
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
-    }
-    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 500; }
-    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: #FFFFFF; }
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: rgba(22, 26, 35, 0.85);
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+    .card {
+      background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 14px;
-      gap: 8px;
-      min-width: 230px;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
     }
-    .search-box input {
-      border: none;
-      background: transparent;
-      outline: none;
-      color: var(--text);
-      font-size: 13px;
+    h1, h2, h3 { font-family: var(--display); margin-top: 0; color: #fff; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 0 4px; }
+    input, select, textarea {
       width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #10131B;
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 14px;
     }
-    .search-box input::placeholder { color: var(--muted-2); }
-
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .checkbox-row input { width: auto; margin-top: 3px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      border-radius: 100px;
-      padding: 10px 20px;
-      font-family: var(--body);
-      font-size: 13.5px;
-      font-weight: 600;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
       border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 13.5px;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s, color 0.2s, background 0.2s;
     }
-    .btn-primary {
-      background: var(--warm);
-      color: #181008;
-      box-shadow: 0 8px 22px -8px rgba(255, 107, 74, 0.55);
-    }
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
-    .btn-ghost:hover { border-color: var(--signal-2); color: var(--signal-2); }
-    .btn-danger {
-      background: var(--err-soft);
-      color: var(--err);
-      border-color: rgba(248, 113, 113, 0.28);
-    }
-    .btn-sm { padding: 7px 14px; font-size: 12.5px; }
-
-    .container { max-width: 1200px; margin: 0 auto; padding: 30px 24px 72px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--signal-2);
-      margin-bottom: 6px;
-    }
-    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--signal-2); }
-    .page-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .page-head h1 {
-      font-family: var(--display);
-      margin: 0;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 600;
-      color: #FFFFFF;
-    }
-    .muted { color: var(--muted); font-size: 13px; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 28px 0 14px;
-    }
-    .section-head h2 {
-      font-family: var(--display);
-      font-size: 19px;
-      font-weight: 600;
-      margin: 0;
-      color: #FFFFFF;
-    }
-    .section-meta {
+    .btn-primary { background: var(--warm); color: #181008; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .badge {
+      display: inline-block;
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--muted-2);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* Equipos para arreglar / en alistamiento en taller (compactos, sin recortar) */
-    .bench-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .bench-card {
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .photo-frame {
-      position: relative;
-      height: 170px;
-      overflow: hidden;
-      background: #10131B;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-    }
-    .photo-frame .bg-blur {
-      position: absolute;
-      inset: -12px;
-      width: calc(100% + 24px);
-      height: calc(100% + 24px);
-      object-fit: cover;
-      filter: blur(18px) brightness(0.45) saturate(1.1);
-      transform: scale(1.12);
-    }
-    .photo-frame .fg-img {
-      position: relative;
-      z-index: 1;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-    .bench-body { padding: 13px 15px 15px; }
-    .bench-title {
-      font-family: var(--display);
-      font-size: 15px;
-      font-weight: 600;
-      color: #FFFFFF;
-      margin: 6px 0 4px;
-    }
-
-    /*Recepción y Órdenes*/
-    .workspace {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 18px;
-      align-items: start;
-      margin-bottom: 30px;
-    }
-    .card {
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      margin: 10px 0 4px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-family: var(--body);
-      background: rgba(11, 13, 18, 0.78);
-      color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--signal-2);
-    }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .alert { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; }
-    .alert.ok { display: block; background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.3); }
-    .alert.err { display: block; background: var(--err-soft); color: var(--err); border: 1px solid rgba(248, 113, 113, 0.3); }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: var(--signal-soft);
+      background: rgba(76, 111, 255, 0.16);
       color: var(--signal-2);
-      border: 1px solid rgba(138, 160, 255, 0.25);
     }
-    .pill.listo, .pill.entregado { background: var(--ok-soft); color: var(--ok); border-color: rgba(52, 211, 153, 0.3); }
-    .pill.en_diagnostico, .pill.en_reparacion, .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(251, 191, 36, 0.3); }
+    .badge-ok { background: rgba(52, 211, 153, 0.15); color: var(--ok); }
+    .msg { margin-top: 10px; font-size: 13px; }
+    .msg-ok { color: var(--ok); }
+    .msg-err { color: var(--err); }
     .order-item {
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 16px;
       margin-bottom: 12px;
-      background: rgba(11, 13, 18, 0.55);
+      background: rgba(11, 13, 18, 0.65);
     }
-    .order-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .auth-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* Carrusel glass oscuro sin recortar fotos */
-    .carousel-card {
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-    .carousel-stage {
-      position: relative;
-      background: #0F131C;
-      border-radius: 14px;
-      overflow: hidden;
-      height: 360px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--line);
-    }
-    .carousel-stage .bg-blur {
-      position: absolute;
-      inset: -16px;
-      width: calc(100% + 32px);
-      height: calc(100% + 32px);
-      object-fit: cover;
-      filter: blur(24px) brightness(0.42) saturate(1.15);
-      transform: scale(1.12);
-    }
-    .carousel-stage .fg-main {
-      position: relative;
-      z-index: 1;
-      max-width: 94%;
-      max-height: 92%;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-    .carousel-btn {
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(22, 26, 35, 0.85);
-      border: 1px solid var(--line-strong);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      font-size: 19px;
-      cursor: pointer;
-      color: #FFFFFF;
-    }
-    .carousel-btn:hover { border-color: var(--signal-2); color: var(--signal-2); }
-    .carousel-btn.prev { left: 12px; }
-    .carousel-btn.next { right: 12px; }
-    .carousel-caption {
-      position: absolute;
-      z-index: 2;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(11, 13, 18, 0.85);
-      backdrop-filter: blur(10px);
-      color: var(--text);
-      border: 1px solid var(--line-strong);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-    }
-    .carousel-thumbs {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .carousel-thumbs img {
-      width: 86px;
-      height: 56px;
-      object-fit: contain;
-      background: #0F131C;
+    .hidden { display: none !important; }
+    .privacy-box {
+      font-size: 12px;
+      color: var(--muted);
+      border-left: 3px solid var(--signal);
+      padding: 10px 14px;
+      background: rgba(76, 111, 255, 0.06);
       border-radius: 8px;
-      cursor: pointer;
-      opacity: 0.55;
-      border: 1px solid var(--line);
-      padding: 2px;
-    }
-    .carousel-thumbs img.active { opacity: 1; border-color: var(--warm); }
-
-    @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; }
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="/">
-        <span class="brand-dot"></span>
-        CONTROLFIX
-      </a>
+      <a class="brand" href="/">CONTROLFIX · TALLER</a>
       <div class="nav-links">
         <a href="/">← Vitrina</a>
-        <a href="#recepcion" class="active">Recepción y Órdenes</a>
-        <a href="#en-banco">Para arreglar</a>
-        <a href="#galeria">Banco de trabajo</a>
-      </div>
-      <div class="search-box">
-        <span>🔍</span>
-        <input id="quick-search" type="text" placeholder="Buscar por cédula u orden..." />
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <span id="session-badge" class="pill">Sin sesión</span>
-        <button id="btn-logout" class="btn btn-ghost btn-sm" style="display:none;" onclick="logout()">Salir</button>
+        <a href="/taller" class="active">Taller y Seguimiento</a>
+        <button id="btn-logout" class="btn btn-ghost hidden" onclick="logout()">Cerrar sesión</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="page-head">
-      <div>
-        <div class="eyebrow">TALLER TÉCNICO · SEGUIMIENTO</div>
-        <h1>Recepción, reparación y órdenes en curso</h1>
-      </div>
-      <a href="/" class="btn btn-ghost btn-sm">← Volver a Vitrina</a>
-    </div>
+    <!-- Vista sin sesión: Login y Registro -->
+    <section id="auth-section">
+      <h1>Acceso al Taller y Seguimiento</h1>
+      <p class="muted">Inicia sesión para registrar o consultar tus órdenes. El panel administrativo del taller es exclusivo del técnico autorizado.</p>
 
-    <!-- Recepción y seguimiento (JWT) -->
-    <section id="recepcion" class="workspace">
-      <div class="card">
-        <div class="auth-bar">
-          <div>
-            <strong style="font-family:var(--display);">1. Acceso taller / cliente</strong>
-            <div class="muted">Inicia sesión para crear o consultar:</div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-ghost btn-sm" onclick="demoLogin('cliente@controlfix.co')">👤 Cliente</button>
-            <button class="btn btn-primary btn-sm" onclick="demoLogin('tecnico@controlfix.co')">🛠️ Técnico</button>
-          </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Iniciar sesión</h2>
+          <form id="login-form">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" type="email" required placeholder="tu@correo.com" />
+            <label for="login-pass">Contraseña</label>
+            <input id="login-pass" type="password" required placeholder="••••••••" />
+            <button type="submit" class="btn btn-primary" style="margin-top:14px;width:100%;">Entrar</button>
+          </form>
+          <div id="login-msg" class="msg"></div>
         </div>
 
-        <strong style="font-family:var(--display);">2. Registrar entrada de equipo</strong>
-        <form id="order-form" onsubmit="crearOrden(event)">
-          <div class="row-2">
+        <div class="card">
+          <h2>Crear cuenta de cliente</h2>
+          <form id="reg-form">
+            <label for="reg-name">Nombre completo</label>
+            <input id="reg-name" type="text" required placeholder="Tu nombre" />
+            <label for="reg-email">Correo electrónico</label>
+            <input id="reg-email" type="email" required placeholder="cliente@correo.com" />
+            <label for="reg-pass">Contraseña (mínimo 6 caracteres)</label>
+            <input id="reg-pass" type="password" minlength="6" required placeholder="••••••••" />
+            <div class="checkbox-row">
+              <input id="reg-consent" type="checkbox" required />
+              <label for="reg-consent" style="margin:0;">Acepto el <strong>Aviso de Tratamiento de Datos Personales</strong> (Ley 1581 de 2012) para el registro y seguimiento de mis servicios.</label>
+            </div>
+            <button type="submit" class="btn btn-ghost" style="width:100%;">Registrarme</button>
+          </form>
+          <div id="reg-msg" class="msg"></div>
+        </div>
+      </div>
+
+      <div class="privacy-box">
+        <strong>Aviso de Tratamiento de Datos (Ley 1581 de 2012 · Colombia):</strong>
+        ControlFix (Medellín) utiliza tus datos únicamente para gestionar órdenes de reparación, diagnóstico técnico y garantía. Tus contraseñas se almacenan cifradas, el acceso está protegido mediante JWT y control de roles, y puedes solicitar conocer, actualizar o eliminar tus datos en cualquier momento.
+      </div>
+    </section>
+
+    <!-- Vista con sesión iniciada -->
+    <section id="app-section" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <h1 style="margin-bottom:4px;">Panel de Seguimiento</h1>
+          <div class="muted">Sesión: <strong id="user-email"></strong> · <span id="user-role" class="badge"></span></div>
+        </div>
+      </div>
+
+      <!-- Formulario de nueva orden (para clientes y técnico) -->
+      <div class="card">
+        <h2>Registrar entrada de control / PC</h2>
+        <form id="order-form">
+          <div class="grid-2">
             <div>
-              <label>N° Orden</label>
-              <input id="f-order" required placeholder="ORD-301" />
+              <label for="o-num">Número de orden</label>
+              <input id="o-num" required placeholder="Ej: ORD-201" />
             </div>
             <div>
-              <label>Cédula</label>
-              <input id="f-cedula" required placeholder="1020304050" />
+              <label for="o-cedula">Cédula</label>
+              <input id="o-cedula" required placeholder="Ej: 1020304050" />
             </div>
-          </div>
-          <label>Nombre del cliente</label>
-          <input id="f-name" required placeholder="Andrés Restrepo" />
-          <div class="row-2">
             <div>
-              <label>Equipo / Consola</label>
-              <select id="f-console">
-                <option value="PS4">PS4</option>
-                <option value="PS5">PS5</option>
-                <option value="Xbox Series">Xbox Series</option>
-                <option value="Xbox One">Xbox One</option>
-                <option value="Nintendo Switch">Nintendo Switch</option>
-                <option value="PC Escritorio">PC Escritorio</option>
-                <option value="Portátil">Portátil</option>
-                <option value="GPU">Tarjeta Gráfica (GPU)</option>
+              <label for="o-name">Nombre del cliente</label>
+              <input id="o-name" required placeholder="Nombre completo" />
+            </div>
+            <div>
+              <label for="o-console">Equipo / Consola</label>
+              <select id="o-console">
+                <option>PS4</option><option>PS5</option><option>Xbox Series</option>
+                <option>Xbox One</option><option>Nintendo Switch</option>
+                <option>PC Escritorio</option><option>Portátil</option><option>GPU</option>
               </select>
             </div>
             <div>
-              <label>Modelo / Color</label>
-              <input id="f-model" required placeholder="DualShock 4 / RTX / Laptop" />
-            </div>
-          </div>
-          <div class="row-2">
-            <div>
-              <label>Servicio</label>
-              <select id="f-service">
-                <option value="DRIFT">DRIFT (Joystick)</option>
-                <option value="USBC">USBC (Puerto)</option>
-                <option value="BOTON">BOTON (Gatillos)</option>
-                <option value="MANT">MANT (Control)</option>
-                <option value="PC_MANT">PC_MANT (PC / Portátil)</option>
-                <option value="GPU_MANT">GPU_MANT (Pasta GPU)</option>
-              </select>
+              <label for="o-model">Modelo / Descripción</label>
+              <input id="o-model" required placeholder="Ej: DualShock 4 V2 Negro" />
             </div>
             <div>
-              <label>Prioridad</label>
-              <select id="f-type">
-                <option value="regular">Regular (máx. 2)</option>
-                <option value="express">Express (máx. 1)</option>
-              </select>
+              <label for="o-service">Servicio</label>
+              <select id="o-service"></select>
             </div>
           </div>
-          <label>Falla o solicitud</label>
-          <textarea id="f-problem" rows="2" required placeholder="Drift en joystick izquierdo / cambio de pasta térmica"></textarea>
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;">Registrar orden</button>
+          <label for="o-problem">Falla reportada</label>
+          <textarea id="o-problem" rows="2" required placeholder="Describe el problema del equipo..."></textarea>
+          <div class="checkbox-row">
+            <input id="o-consent" type="checkbox" required />
+            <label for="o-consent" style="margin:0;">Autorizo a ControlFix el tratamiento de mis datos personales (Ley 1581 de 2012) para la atención, diagnóstico y garantía de esta orden.</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Registrar orden</button>
         </form>
-        <div id="form-msg" class="alert"></div>
+        <div id="order-msg" class="msg"></div>
       </div>
 
+      <!-- Listado de órdenes (Cliente solo ve las suyas; Técnico ve todas y edita) -->
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
-          <div>
-            <strong style="font-family:var(--display);font-size:17px;">Órdenes registradas</strong>
-            <div class="muted" id="orders-subtitle">Selecciona Cliente o Técnico a la izquierda para ver las órdenes.</div>
-          </div>
-          <button class="btn btn-ghost btn-sm" onclick="cargarOrdenes()">↻ Actualizar</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 id="orders-title" style="margin:0;">Mis órdenes</h2>
+          <button class="btn btn-ghost" onclick="loadOrders()">Actualizar lista</button>
         </div>
-        <div id="orders-list"></div>
-      </div>
-    </section>
-
-    <!-- Movido desde página 1: Equipos para arreglar / en alistamiento en taller -->
-    <section id="en-banco">
-      <div class="section-head">
-        <h2>Equipos en banco · Para arreglar y alistamiento</h2>
-        <span class="section-meta">EN PROCESO ANTES DE PASAR A VITRINA</span>
-      </div>
-      <div class="bench-grid">
-        <article class="bench-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/hero_controles.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/hero_controles.jpg" alt="DualShock 4 Azul Oscuro en alistamiento" />
-          </div>
-          <div class="bench-body">
-            <span class="pill warn">● Recién llegado · Alistamiento</span>
-            <h3 class="bench-title">DualShock 4 · Azul Oscuro (Midnight Blue)</h3>
-            <p class="muted" style="margin:0;">Pendiente de ingreso a revisión, limpieza interna y calibración 0.000 antes de montar a venta.</p>
-          </div>
-        </article>
-
-        <article class="bench-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/hero_placa.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/hero_placa.jpg" alt="Control PS4 en diagnóstico de placa" />
-          </div>
-          <div class="bench-body">
-            <span class="pill warn">🛠️ Banco #1 · En diagnóstico</span>
-            <h3 class="bench-title">Control PS4 · Diagnóstico de Placa</h3>
-            <p class="muted" style="margin:0;">Revisión electrónica de placa, potenciómetros y limpieza antes de pruebas 7/7.</p>
-          </div>
-        </article>
-
-        <article class="bench-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/carrusel_3controles.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/carrusel_3controles.jpg" alt="Controles PS4 en banco de reparación" />
-          </div>
-          <div class="bench-body">
-            <span class="pill warn">🛠️ Banco #2 · Para arreglar</span>
-            <h3 class="bench-title">Control PS4 · Cambio de Análogo / Puerto</h3>
-            <p class="muted" style="margin:0;">En espera de calibración de joysticks, membrana y prueba de batería.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Galería / Carrusel del banco de trabajo -->
-    <section id="galeria">
-      <div class="section-head">
-        <h2>Nuestro banco de trabajo</h2>
-        <span class="section-meta" id="carousel-counter">01 / 10</span>
-      </div>
-      <div class="carousel-card">
-        <div class="carousel-stage">
-          <img class="bg-blur" id="carousel-bg" src="/static/img/carrusel_estacion.jpg" alt="" aria-hidden="true" />
-          <img class="fg-main" id="carousel-main" src="/static/img/carrusel_estacion.jpg" alt="Banco de trabajo ControlFix" />
-          <button class="carousel-btn prev" onclick="moveSlide(-1)" aria-label="Anterior">‹</button>
-          <button class="carousel-btn next" onclick="moveSlide(1)" aria-label="Siguiente">›</button>
-          <div class="carousel-caption" id="carousel-caption">Estación técnica con tapete antiestático y control abierto</div>
-        </div>
-        <div class="carousel-thumbs" id="carousel-thumbs"></div>
+        <div id="orders-list" class="muted">Cargando órdenes...</div>
       </div>
     </section>
   </main>
 
   <script>
-    let token = localStorage.getItem('cf_token') || '';
-    let userRole = localStorage.getItem('cf_role') || '';
-    let userEmail = localStorage.getItem('cf_email') || '';
+    const getToken = () => localStorage.getItem('cf_token');
+    const getRole = () => localStorage.getItem('cf_role');
+    const getEmail = () => localStorage.getItem('cf_email');
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('servicio')) document.getElementById('f-service').value = params.get('servicio');
-    if (params.get('interes')) document.getElementById('f-model').value = params.get('interes');
-
-    function showMsg(text, ok) {
-      const el = document.getElementById('form-msg');
-      el.className = 'alert ' + (ok ? 'ok' : 'err');
-      el.textContent = text;
-    }
-
-    function updateAuthUI() {
-      const badge = document.getElementById('session-badge');
-      const btnOut = document.getElementById('btn-logout');
-      if (token) {
-        badge.textContent = `${userRole} · ${userEmail}`;
-        badge.className = 'pill listo';
-        btnOut.style.display = 'inline-flex';
-      } else {
-        badge.textContent = 'Sin sesión';
-        badge.className = 'pill';
-        btnOut.style.display = 'none';
-      }
+    function setSession(token, email, role) {
+      localStorage.setItem('cf_token', token);
+      localStorage.setItem('cf_email', email);
+      localStorage.setItem('cf_role', role);
+      renderApp();
     }
 
     function logout() {
-      token = ''; userRole = ''; userEmail = '';
       localStorage.removeItem('cf_token');
-      localStorage.removeItem('cf_role');
       localStorage.removeItem('cf_email');
-      updateAuthUI();
-      document.getElementById('orders-list').innerHTML = '';
-      document.getElementById('orders-subtitle').textContent = 'Selecciona Cliente o Técnico a la izquierda para ver las órdenes.';
+      localStorage.removeItem('cf_role');
+      renderApp();
     }
 
-    async function demoLogin(email) {
-      const body = new URLSearchParams({ username: email, password: 'demo1234' });
-      const r = await fetch('/token', { method: 'POST', body });
-      const d = await r.json();
-      if (!r.ok) return showMsg(d.detail || 'Error al iniciar sesión', false);
-      token = d.access_token;
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      userRole = payload.role;
-      userEmail = payload.sub;
-      localStorage.setItem('cf_token', token);
-      localStorage.setItem('cf_role', userRole);
-      localStorage.setItem('cf_email', userEmail);
-      updateAuthUI();
-      showMsg(`Sesión iniciada como ${userRole} (${userEmail})`, true);
-      cargarOrdenes();
+    async function loadServicesSelect() {
+      const res = await fetch('/services');
+      const data = await res.json();
+      const sel = document.getElementById('o-service');
+      sel.innerHTML = data.map(s => `<option value="${s.code}">${s.code} · ${s.name} ($${Number(s.price_cop).toLocaleString('es-CO')})</option>`).join('');
+      const params = new URLSearchParams(location.search);
+      if (params.get('servicio')) sel.value = params.get('servicio');
     }
 
-    async function crearOrden(ev) {
-      ev.preventDefault();
-      if (!token) return showMsg('Primero inicia sesión arriba (Cliente o Técnico).', false);
-      const payload = {
-        order_number: document.getElementById('f-order').value.trim(),
-        cedula: document.getElementById('f-cedula').value.trim(),
-        client_name: document.getElementById('f-name').value.trim(),
-        console: document.getElementById('f-console').value,
-        controller_model: document.getElementById('f-model').value.trim(),
-        service_code: document.getElementById('f-service').value,
-        order_type: document.getElementById('f-type').value,
-        problem_reported: document.getElementById('f-problem').value.trim(),
-      };
-      const r = await fetch('/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(payload),
-      });
-      const d = await r.json();
-      if (!r.ok) return showMsg(`HTTP ${r.status}: ${d.detail || 'Error'}`, false);
-      showMsg(`Orden ${d.order_number} creada correctamente (HTTP 201).`, true);
-      document.getElementById('order-form').reset();
-      cargarOrdenes();
-    }
-
-    async function cargarOrdenes() {
+    async function loadOrders() {
       const box = document.getElementById('orders-list');
-      const sub = document.getElementById('orders-subtitle');
-      if (!token) {
-        box.innerHTML = '<div class="muted">Haz clic en <strong>👤 Cliente</strong> o <strong>🛠️ Técnico</strong> para consultar tus órdenes activas.</div>';
-        return;
-      }
-      const q = document.getElementById('quick-search').value.trim();
-      const url = q && /^\d+$/.test(q) ? `/orders?cedula=${encodeURIComponent(q)}` : '/orders';
-      const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-      if (!r.ok) {
-        box.innerHTML = '<div class="muted">Sesión expirada. Vuelve a iniciar sesión.</div>';
-        return;
-      }
-      let orders = await r.json();
-      if (q && !/^\d+$/.test(q)) {
-        orders = orders.filter(o =>
-          o.order_number.toLowerCase().includes(q.toLowerCase()) ||
-          o.client_name.toLowerCase().includes(q.toLowerCase()) ||
-          o.cedula.includes(q)
-        );
-      }
-      sub.textContent = `${orders.length} orden(es) · Rol: ${userRole}`;
+      const res = await fetch('/orders', { headers: { Authorization: `Bearer ${getToken()}` } });
+      if (res.status === 401) return logout();
+      const orders = await res.json();
+      const isTech = getRole() === 'tecnico';
+      document.getElementById('orders-title').textContent = isTech ? 'Todas las órdenes (Vista Exclusiva Técnico)' : 'Mis órdenes registradas';
+
       if (!orders.length) {
-        box.innerHTML = '<div class="muted">No hay órdenes activas registradas en este momento.</div>';
+        box.innerHTML = '<p class="muted">No hay órdenes registradas todavía.</p>';
         return;
       }
       box.innerHTML = orders.map(o => `
         <div class="order-item">
-          <div class="order-head">
-            <div>
-              <strong style="color:#fff;">${o.order_number}</strong> · ${o.console} (${o.controller_model})
-              <div class="muted">Cliente: ${o.client_name} · CC ${o.cedula} · Servicio: ${o.service_code}</div>
-            </div>
-            <span class="pill ${o.status}">${o.status}</span>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>${o.order_number} · ${o.console} (${o.controller_model})</strong>
+            <span class="badge ${o.status === 'listo' || o.status === 'entregado' ? 'badge-ok' : ''}">${o.status}</span>
           </div>
-          <div style="font-size:13px;margin:6px 0;color:var(--text);">
-            <strong>Solicitud:</strong> ${o.problem_reported}<br/>
-            <strong>Diagnóstico:</strong> ${o.diagnosis}
+          <div class="muted" style="margin-top:6px;">
+            Cliente: ${o.client_name} · Cédula: ${o.cedula} · Servicio: ${o.service_code}<br/>
+            Falla: ${o.problem_reported}<br/>
+            Diagnóstico: <strong>${o.diagnosis}</strong>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
-            ${userRole === 'tecnico' ? `
-              <input id="diag-${o.order_number}" placeholder="Nuevo diagnóstico..." style="max-width:210px;padding:6px 10px;" />
-              <select id="st-${o.order_number}" style="max-width:150px;padding:6px 10px;">
-                <option value="recibido" ${o.status==='recibido'?'selected':''}>recibido</option>
-                <option value="en_diagnostico" ${o.status==='en_diagnostico'?'selected':''}>en_diagnostico</option>
-                <option value="en_reparacion" ${o.status==='en_reparacion'?'selected':''}>en_reparacion</option>
-                <option value="listo" ${o.status==='listo'?'selected':''}>listo</option>
-                <option value="entregado" ${o.status==='entregado'?'selected':''}>entregado</option>
+          ${isTech ? `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <input id="diag-${o.order_number}" value="${o.diagnosis}" placeholder="Diagnóstico técnico" style="flex:2;min-width:180px;" />
+              <select id="stat-${o.order_number}" style="flex:1;min-width:140px;">
+                ${['recibido','en_diagnostico','en_reparacion','listo','entregado'].map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}
               </select>
-              <button class="btn btn-primary btn-sm" onclick="actualizarOrden('${o.order_number}')">Guardar</button>
-            ` : ''}
-            <button class="btn btn-danger btn-sm" onclick="eliminarOrden('${o.order_number}')">Cancelar</button>
-          </div>
+              <button class="btn btn-primary" onclick="updateOrder('${o.order_number}')">Guardar</button>
+            </div>
+          ` : ''}
         </div>
       `).join('');
     }
 
-    async function actualizarOrden(orderNumber) {
-      const diag = document.getElementById(`diag-${orderNumber}`).value.trim();
-      const st = document.getElementById(`st-${orderNumber}`).value;
-      const body = { status: st };
-      if (diag) body.diagnosis = diag;
-      const r = await fetch(`/orders/${encodeURIComponent(orderNumber)}`, {
+    async function updateOrder(num) {
+      const diagnosis = document.getElementById(`diag-${num}`).value;
+      const status = document.getElementById(`stat-${num}`).value;
+      const res = await fetch(`/orders/${encodeURIComponent(num)}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify({ diagnosis, status }),
       });
-      const d = await r.json();
-      if (!r.ok) return showMsg(`HTTP ${r.status}: ${d.detail}`, false);
-      showMsg(`Orden ${orderNumber} actualizada a "${d.status}".`, true);
-      cargarOrdenes();
+      if (res.ok) loadOrders();
+      else alert('No se pudo actualizar la orden');
     }
 
-    async function eliminarOrden(orderNumber) {
-      const r = await fetch(`/orders/${encodeURIComponent(orderNumber)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (r.status === 204) {
-        showMsg(`Orden ${orderNumber} cancelada (HTTP 204).`, true);
-        cargarOrdenes();
-      } else {
-        const d = await r.json();
-        showMsg(`HTTP ${r.status}: ${d.detail}`, false);
+    function renderApp() {
+      const logged = Boolean(getToken());
+      document.getElementById('auth-section').classList.toggle('hidden', logged);
+      document.getElementById('app-section').classList.toggle('hidden', !logged);
+      document.getElementById('btn-logout').classList.toggle('hidden', !logged);
+      if (logged) {
+        document.getElementById('user-email').textContent = getEmail();
+        document.getElementById('user-role').textContent = getRole() === 'tecnico' ? 'TÉCNICO (ADMIN)' : 'CLIENTE';
+        loadServicesSelect();
+        loadOrders();
       }
     }
 
-    document.getElementById('quick-search').addEventListener('input', () => {
-      if (token) cargarOrdenes();
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('login-msg');
+      const body = new URLSearchParams({
+        username: document.getElementById('login-email').value,
+        password: document.getElementById('login-pass').value,
+      });
+      const res = await fetch('/token', { method: 'POST', body });
+      const data = await res.json();
+      if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'Error de acceso'; return; }
+      setSession(data.access_token, data.email, data.role);
     });
 
-    const SLIDES = [
-      { src: '/static/img/carrusel_estacion.jpg', cap: 'Estación técnica con tapete antiestático y control abierto' },
-      { src: '/static/img/carrusel_3controles.jpg', cap: 'Tres controles PS4 en mantenimiento simultáneo sobre tapete ESD' },
-      { src: '/static/img/carrusel_placa_azul.jpg', cap: 'Limpieza interna, motores de vibración y placa azul PS4' },
-      { src: '/static/img/carrusel_jdm040.jpg', cap: 'Inspección electrónica de placa JDM-040 y análogos' },
-      { src: '/static/img/carrusel_calibracion.jpg', cap: 'Calibración digital de análogos DualShock JDM-001 (0.000 drift)' },
-      { src: '/static/img/carrusel_mx6.jpg', cap: 'Insumos premium: pasta Arctic MX-6, Upsiren y thermal pads' },
-      { src: '/static/img/carrusel_laptop.jpg', cap: 'Mantenimiento de portátil gaming: limpieza, pasta y thermal putty' },
-      { src: '/static/img/carrusel_pc_amd.jpg', cap: 'Mantenimiento preventivo y ensamble de PC AMD + GPU' },
-      { src: '/static/img/carrusel_pc.jpg', cap: 'Mantenimiento de PC de escritorio Intel + ZOTAC RTX' },
-      { src: '/static/img/carrusel_gpu.jpg', cap: 'Limpieza y cambio de pasta térmica de tarjeta gráfica (GPU)' },
-    ];
-    let slideIdx = 0;
+    document.getElementById('reg-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('reg-msg');
+      const res = await fetch('/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('reg-name').value,
+          email: document.getElementById('reg-email').value,
+          password: document.getElementById('reg-pass').value,
+          data_consent: document.getElementById('reg-consent').checked,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'No se pudo registrar'; return; }
+      setSession(data.access_token, data.email, data.role);
+    });
 
-    function renderSlide() {
-      const s = SLIDES[slideIdx];
-      document.getElementById('carousel-bg').src = s.src;
-      document.getElementById('carousel-main').src = s.src;
-      document.getElementById('carousel-caption').textContent = s.cap;
-      document.getElementById('carousel-counter').textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
-      document.getElementById('carousel-thumbs').innerHTML = SLIDES.map((it, i) => `
-        <img src="${it.src}" class="${i === slideIdx ? 'active' : ''}" onclick="goSlide(${i})" alt="${it.cap}" />
-      `).join('');
-    }
-    function moveSlide(delta) { slideIdx = (slideIdx + delta + SLIDES.length) % SLIDES.length; renderSlide(); }
-    function goSlide(i) { slideIdx = i; renderSlide(); }
-    renderSlide();
-    setInterval(() => moveSlide(1), 5000);
+    document.getElementById('order-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('order-msg');
+      const res = await fetch('/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify({
+          order_number: document.getElementById('o-num').value,
+          cedula: document.getElementById('o-cedula').value,
+          client_name: document.getElementById('o-name').value,
+          console: document.getElementById('o-console').value,
+          controller_model: document.getElementById('o-model').value,
+          service_code: document.getElementById('o-service').value,
+          problem_reported: document.getElementById('o-problem').value,
+          data_consent: document.getElementById('o-consent').checked,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'Error al registrar orden'; return; }
+      msg.className = 'msg msg-ok';
+      msg.textContent = `Orden ${data.order_number} creada correctamente.`;
+      e.target.reset();
+      loadOrders();
+    });
 
-    updateAuthUI();
-    cargarOrdenes();
+    renderApp();
   </script>
 </body>
 </html>
