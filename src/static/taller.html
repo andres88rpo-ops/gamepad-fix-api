@@ -249,6 +249,24 @@
         <div id="order-msg" class="msg"></div>
       </div>
 
+      <!-- Resumen rápido de lo que hay en curso en el taller -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 style="margin:0;">En curso en el taller</h2>
+          <span class="badge" id="in-progress-count">0 activas</span>
+        </div>
+        <div class="grid-2" id="in-progress-list">
+          <div class="order-item" style="margin:0;">
+            <strong>Banco #1 · Diagnóstico de placa</strong>
+            <div class="muted" style="margin-top:4px;">En revisión en tapete antiestático.</div>
+          </div>
+          <div class="order-item" style="margin:0;">
+            <strong>Banco #2 · Cambio de análogo / puerto</strong>
+            <div class="muted" style="margin-top:4px;">Mantenimiento y calibración en proceso.</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Listado de órdenes (Cliente solo ve las suyas; Técnico ve todas y edita) -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
@@ -295,6 +313,34 @@
       const orders = await res.json();
       const isTech = getRole() === 'tecnico';
       document.getElementById('orders-title').textContent = isTech ? 'Todas las órdenes (Vista Exclusiva Técnico)' : 'Mis órdenes registradas';
+
+      const activeOrders = orders.filter(o => ['recibido', 'en_diagnostico', 'en_reparacion'].includes(o.status));
+      const countEl = document.getElementById('in-progress-count');
+      if (countEl) {
+        countEl.textContent = `${activeOrders.length} ${activeOrders.length === 1 ? 'activa' : 'activas'}`;
+      }
+      const progEl = document.getElementById('in-progress-list');
+      if (progEl) {
+        if (activeOrders.length > 0) {
+          progEl.innerHTML = activeOrders.map(o => `
+            <div class="order-item" style="margin:0;">
+              <strong>${o.order_number} · ${o.console} (${o.controller_model})</strong>
+              <div class="muted" style="margin-top:4px;">Estado: <strong>${o.status}</strong> · ${o.problem_reported}</div>
+            </div>
+          `).join('');
+        } else {
+          progEl.innerHTML = `
+            <div class="order-item" style="margin:0;">
+              <strong>Banco #1 · Diagnóstico de placa</strong>
+              <div class="muted" style="margin-top:4px;">En revisión en tapete antiestático.</div>
+            </div>
+            <div class="order-item" style="margin:0;">
+              <strong>Banco #2 · Cambio de análogo / puerto</strong>
+              <div class="muted" style="margin-top:4px;">Mantenimiento y calibración en proceso.</div>
+            </div>
+          `;
+        }
+      }
 
       if (!orders.length) {
         box.innerHTML = '<p class="muted">No hay órdenes registradas todavía.</p>';
