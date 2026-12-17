@@ -71,7 +71,7 @@
     }
     h1, h2, h3 { font-family: var(--display); margin-top: 0; color: #fff; }
     .muted { color: var(--muted); font-size: 13.5px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     label { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 0 4px; }
     input, select, textarea {
       width: 100%;
@@ -101,12 +101,14 @@
       border-radius: 999px;
       border: 1px solid transparent;
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
       text-decoration: none;
     }
+    .btn-sm { padding: 7px 14px; font-size: 12px; }
     .btn-primary { background: var(--warm); color: #181008; }
     .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn-danger { background: rgba(248, 113, 113, 0.14); color: var(--err); border-color: rgba(248, 113, 113, 0.35); }
     .badge {
       display: inline-block;
       font-family: var(--mono);
@@ -127,6 +129,33 @@
       margin-bottom: 12px;
       background: rgba(11, 13, 18, 0.65);
     }
+    .prod-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: rgba(11, 13, 18, 0.65);
+    }
+    .prod-thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #10131B;
+      border: 1px solid var(--line);
+    }
+    .img-preview {
+      margin-top: 8px;
+      max-height: 110px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: none;
+    }
     .hidden { display: none !important; }
     .privacy-box {
       font-size: 12px;
@@ -146,7 +175,7 @@
       <div class="nav-links">
         <a href="/">← Vitrina</a>
         <a href="/taller" class="active">Taller y Seguimiento</a>
-        <button id="btn-logout" class="btn btn-ghost hidden" onclick="logout()">Cerrar sesión</button>
+        <button id="btn-logout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Cerrar sesión</button>
       </div>
     </div>
   </header>
@@ -155,7 +184,7 @@
     <!-- Vista sin sesión: Login y Registro -->
     <section id="auth-section">
       <h1>Acceso al Taller y Seguimiento</h1>
-      <p class="muted">Inicia sesión para registrar o consultar tus órdenes. El panel administrativo del taller es exclusivo del técnico autorizado.</p>
+      <p class="muted">Inicia sesión para registrar o consultar tus órdenes. El panel administrativo es exclusivo del técnico autorizado.</p>
 
       <div class="grid-2">
         <div class="card">
@@ -204,7 +233,7 @@
         </div>
       </div>
 
-      <!-- Formulario de nueva orden (para clientes y técnico) -->
+      <!-- Formulario de nueva orden -->
       <div class="card">
         <h2>Registrar entrada de control / PC</h2>
         <form id="order-form">
@@ -249,31 +278,100 @@
         <div id="order-msg" class="msg"></div>
       </div>
 
-      <!-- Resumen rápido de lo que hay en curso en el taller -->
+      <!-- En curso en el taller -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <h2 style="margin:0;">En curso en el taller</h2>
           <span class="badge" id="in-progress-count">0 activas</span>
         </div>
-        <div class="grid-2" id="in-progress-list">
-          <div class="order-item" style="margin:0;">
-            <strong>Banco #1 · Diagnóstico de placa</strong>
-            <div class="muted" style="margin-top:4px;">En revisión en tapete antiestático.</div>
-          </div>
-          <div class="order-item" style="margin:0;">
-            <strong>Banco #2 · Cambio de análogo / puerto</strong>
-            <div class="muted" style="margin-top:4px;">Mantenimiento y calibración en proceso.</div>
-          </div>
-        </div>
+        <div class="grid-2" id="in-progress-list"></div>
       </div>
 
-      <!-- Listado de órdenes (Cliente solo ve las suyas; Técnico ve todas y edita) -->
+      <!-- Listado de órdenes -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <h2 id="orders-title" style="margin:0;">Mis órdenes</h2>
-          <button class="btn btn-ghost" onclick="loadOrders()">Actualizar lista</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadOrders()">Actualizar lista</button>
         </div>
         <div id="orders-list" class="muted">Cargando órdenes...</div>
+      </div>
+
+      <!-- ADMINISTRACIÓN EXCLUSIVA TÉCNICO: Vitrina (Productos + Fotos) y Servicios -->
+      <div id="tech-admin-section" class="hidden">
+        <div class="card">
+          <h2>Gestión de Vitrina y Fotos (Solo Técnico)</h2>
+          <p class="muted">Agrega controles nuevos con su foto o cambia el estado entre disponible y vendido. Se refleja al instante en la página principal.</p>
+          <form id="prod-form">
+            <div class="grid-2">
+              <div>
+                <label for="p-id">ID único (sin espacios)</label>
+                <input id="p-id" required placeholder="Ej: ds4-azul-02" />
+              </div>
+              <div>
+                <label for="p-title">Título del producto</label>
+                <input id="p-title" required placeholder="Ej: DualShock 4 V2 · Midnight Blue" />
+              </div>
+              <div>
+                <label for="p-price">Precio actual (COP)</label>
+                <input id="p-price" type="number" min="1" required placeholder="160000" />
+              </div>
+              <div>
+                <label for="p-old">Precio anterior (opcional)</label>
+                <input id="p-old" type="number" min="1" placeholder="190000" />
+              </div>
+              <div>
+                <label for="p-status">Estado</label>
+                <select id="p-status">
+                  <option value="disponible">disponible</option>
+                  <option value="vendido">vendido</option>
+                </select>
+              </div>
+              <div>
+                <label for="p-ext">Link de anuncio (opcional)</label>
+                <input id="p-ext" placeholder="https://www.facebook.com/marketplace/..." />
+              </div>
+            </div>
+            <label for="p-img">URL de la foto (o ruta local como /static/img/repair_negro.jpg)</label>
+            <input id="p-img" required placeholder="https://... o /static/img/repair_negro.jpg" oninput="previewImg(this.value)" />
+            <img id="p-preview" class="img-preview" alt="Vista previa de la foto" />
+            <label for="p-desc">Descripción corta</label>
+            <textarea id="p-desc" rows="2" required placeholder="Placa JDM-055 calibrada 0.000, prueba 7/7 aprobada."></textarea>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Agregar producto a vitrina</button>
+          </form>
+          <div id="prod-msg" class="msg"></div>
+
+          <h3 style="margin-top:24px;">Productos actuales en vitrina</h3>
+          <div id="admin-products-list" class="muted">Cargando productos...</div>
+        </div>
+
+        <div class="card">
+          <h2>Gestión de Servicios y Precios (Solo Técnico)</h2>
+          <form id="srv-form">
+            <div class="grid-2">
+              <div>
+                <label for="s-code">Código (si ya existe, lo actualiza)</label>
+                <input id="s-code" required placeholder="Ej: HALL_PS5" />
+              </div>
+              <div>
+                <label for="s-name">Nombre del servicio</label>
+                <input id="s-name" required placeholder="Instalación de joysticks Hall Effect PS5" />
+              </div>
+              <div>
+                <label for="s-price">Precio (COP)</label>
+                <input id="s-price" type="number" min="1" required placeholder="95000" />
+              </div>
+              <div>
+                <label for="s-hours">Horas estimadas</label>
+                <input id="s-hours" type="number" min="1" required placeholder="24" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:12px;">Guardar / Actualizar servicio</button>
+          </form>
+          <div id="srv-msg" class="msg"></div>
+
+          <h3 style="margin-top:24px;">Servicios actuales</h3>
+          <div id="admin-services-list" class="muted">Cargando servicios...</div>
+        </div>
       </div>
     </section>
   </main>
@@ -282,6 +380,16 @@
     const getToken = () => localStorage.getItem('cf_token');
     const getRole = () => localStorage.getItem('cf_role');
     const getEmail = () => localStorage.getItem('cf_email');
+
+    function previewImg(url) {
+      const img = document.getElementById('p-preview');
+      if (url && url.trim().length > 4) {
+        img.src = url.trim();
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    }
 
     function setSession(token, email, role) {
       localStorage.setItem('cf_token', token);
@@ -304,6 +412,78 @@
       sel.innerHTML = data.map(s => `<option value="${s.code}">${s.code} · ${s.name} ($${Number(s.price_cop).toLocaleString('es-CO')})</option>`).join('');
       const params = new URLSearchParams(location.search);
       if (params.get('servicio')) sel.value = params.get('servicio');
+
+      if (getRole() === 'tecnico') {
+        const list = document.getElementById('admin-services-list');
+        list.innerHTML = data.map(s => `
+          <div class="prod-row">
+            <div>
+              <strong>${s.code} · ${s.name}</strong>
+              <div class="muted">$${Number(s.price_cop).toLocaleString('es-CO')} · ${s.estimated_hours}h</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteService('${s.code}')">Eliminar</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function loadAdminProducts() {
+      if (getRole() !== 'tecnico') return;
+      const list = document.getElementById('admin-products-list');
+      const res = await fetch('/products');
+      const products = await res.json();
+      if (!products.length) {
+        list.innerHTML = '<p class="muted">No hay productos en la vitrina.</p>';
+        return;
+      }
+      list.innerHTML = products.map(p => `
+        <div class="prod-row">
+          <div style="display:flex;align-items:center;gap:12px;min-width:220px;">
+            <img class="prod-thumb" src="${p.image_url}" alt="${p.title}" />
+            <div>
+              <strong>${p.title}</strong>
+              <div class="muted">${p.product_id} · $${Number(p.price_cop).toLocaleString('es-CO')} · <span class="badge ${p.status === 'disponible' ? 'badge-ok' : ''}">${p.status}</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" onclick="toggleProductStatus('${p.product_id}', '${p.status}')">
+              Marcar ${p.status === 'disponible' ? 'vendido' : 'disponible'}
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.product_id}')">Eliminar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function toggleProductStatus(id, currentStatus) {
+      const next = currentStatus === 'disponible' ? 'vendido' : 'disponible';
+      const res = await fetch(`/products/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify({ status: next }),
+      });
+      if (res.ok) loadAdminProducts();
+      else alert('No se pudo cambiar el estado del producto');
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm(`¿Eliminar "${id}" de la vitrina?`)) return;
+      const res = await fetch(`/products/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
+      if (res.ok) loadAdminProducts();
+      else alert('No se pudo eliminar el producto');
+    }
+
+    async function deleteService(code) {
+      if (!confirm(`¿Eliminar el servicio "${code}"?`)) return;
+      const res = await fetch(`/services/${encodeURIComponent(code)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
+      if (res.ok) loadServicesSelect();
+      else alert('No se pudo eliminar el servicio');
     }
 
     async function loadOrders() {
@@ -316,30 +496,26 @@
 
       const activeOrders = orders.filter(o => ['recibido', 'en_diagnostico', 'en_reparacion'].includes(o.status));
       const countEl = document.getElementById('in-progress-count');
-      if (countEl) {
-        countEl.textContent = `${activeOrders.length} ${activeOrders.length === 1 ? 'activa' : 'activas'}`;
-      }
+      countEl.textContent = `${activeOrders.length} ${activeOrders.length === 1 ? 'activa' : 'activas'}`;
       const progEl = document.getElementById('in-progress-list');
-      if (progEl) {
-        if (activeOrders.length > 0) {
-          progEl.innerHTML = activeOrders.map(o => `
-            <div class="order-item" style="margin:0;">
-              <strong>${o.order_number} · ${o.console} (${o.controller_model})</strong>
-              <div class="muted" style="margin-top:4px;">Estado: <strong>${o.status}</strong> · ${o.problem_reported}</div>
-            </div>
-          `).join('');
-        } else {
-          progEl.innerHTML = `
-            <div class="order-item" style="margin:0;">
-              <strong>Banco #1 · Diagnóstico de placa</strong>
-              <div class="muted" style="margin-top:4px;">En revisión en tapete antiestático.</div>
-            </div>
-            <div class="order-item" style="margin:0;">
-              <strong>Banco #2 · Cambio de análogo / puerto</strong>
-              <div class="muted" style="margin-top:4px;">Mantenimiento y calibración en proceso.</div>
-            </div>
-          `;
-        }
+      if (activeOrders.length > 0) {
+        progEl.innerHTML = activeOrders.map(o => `
+          <div class="order-item" style="margin:0;">
+            <strong>${o.order_number} · ${o.console} (${o.controller_model})</strong>
+            <div class="muted" style="margin-top:4px;">Estado: <strong>${o.status}</strong> · ${o.problem_reported}</div>
+          </div>
+        `).join('');
+      } else {
+        progEl.innerHTML = `
+          <div class="order-item" style="margin:0;">
+            <strong>Banco #1 · Diagnóstico de placa</strong>
+            <div class="muted" style="margin-top:4px;">En revisión en tapete antiestático.</div>
+          </div>
+          <div class="order-item" style="margin:0;">
+            <strong>Banco #2 · Cambio de análogo / puerto</strong>
+            <div class="muted" style="margin-top:4px;">Mantenimiento y calibración en proceso.</div>
+          </div>
+        `;
       }
 
       if (!orders.length) {
@@ -363,7 +539,7 @@
               <select id="stat-${o.order_number}" style="flex:1;min-width:140px;">
                 ${['recibido','en_diagnostico','en_reparacion','listo','entregado'].map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}
               </select>
-              <button class="btn btn-primary" onclick="updateOrder('${o.order_number}')">Guardar</button>
+              <button class="btn btn-primary btn-sm" onclick="updateOrder('${o.order_number}')">Guardar</button>
             </div>
           ` : ''}
         </div>
@@ -384,14 +560,17 @@
 
     function renderApp() {
       const logged = Boolean(getToken());
+      const isTech = getRole() === 'tecnico';
       document.getElementById('auth-section').classList.toggle('hidden', logged);
       document.getElementById('app-section').classList.toggle('hidden', !logged);
       document.getElementById('btn-logout').classList.toggle('hidden', !logged);
+      document.getElementById('tech-admin-section').classList.toggle('hidden', !(logged && isTech));
       if (logged) {
         document.getElementById('user-email').textContent = getEmail();
-        document.getElementById('user-role').textContent = getRole() === 'tecnico' ? 'TÉCNICO (ADMIN)' : 'CLIENTE';
+        document.getElementById('user-role').textContent = isTech ? 'TÉCNICO (ADMIN)' : 'CLIENTE';
         loadServicesSelect();
         loadOrders();
+        if (isTech) loadAdminProducts();
       }
     }
 
@@ -449,6 +628,55 @@
       msg.textContent = `Orden ${data.order_number} creada correctamente.`;
       e.target.reset();
       loadOrders();
+    });
+
+    document.getElementById('prod-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('prod-msg');
+      const oldVal = document.getElementById('p-old').value;
+      const extVal = document.getElementById('p-ext').value.trim();
+      const res = await fetch('/products', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify({
+          product_id: document.getElementById('p-id').value.trim(),
+          title: document.getElementById('p-title').value.trim(),
+          price_cop: Number(document.getElementById('p-price').value),
+          old_price_cop: oldVal ? Number(oldVal) : null,
+          status: document.getElementById('p-status').value,
+          image_url: document.getElementById('p-img').value.trim(),
+          external_url: extVal || null,
+          description: document.getElementById('p-desc').value.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'Error al agregar producto'; return; }
+      msg.className = 'msg msg-ok';
+      msg.textContent = `Producto "${data.title}" agregado a la vitrina.`;
+      e.target.reset();
+      document.getElementById('p-preview').style.display = 'none';
+      loadAdminProducts();
+    });
+
+    document.getElementById('srv-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('srv-msg');
+      const res = await fetch('/services', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
+        body: JSON.stringify({
+          code: document.getElementById('s-code').value.trim().toUpperCase(),
+          name: document.getElementById('s-name').value.trim(),
+          price_cop: Number(document.getElementById('s-price').value),
+          estimated_hours: Number(document.getElementById('s-hours').value),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'Error al guardar servicio'; return; }
+      msg.className = 'msg msg-ok';
+      msg.textContent = `Servicio "${data.code}" guardado correctamente.`;
+      e.target.reset();
+      loadServicesSelect();
     });
 
     renderApp();
