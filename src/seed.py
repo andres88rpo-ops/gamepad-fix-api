@@ -85,8 +85,21 @@ def ensure_seed(db=None) -> dict:
     for s in SERVICES:
         database["services"].update_one({"code": s["code"]}, {"$set": dict(s)}, upsert=True)
 
-    if database["products"].count_documents({}) == 0:
-        database["products"].insert_many([dict(p) for p in PRODUCTS])
+    # Limpia cualquier duplicado previo en products y asegura 1 solo documento por product_id
+    seen = set()
+    for doc in database["products"].find({}, {"_id": 1, "product_id": 1}):
+        pid = doc.get("product_id")
+        if pid in seen:
+            database["products"].delete_one({"_id": doc["_id"]})
+        else:
+            seen.add(pid)
+
+    for p in PRODUCTS:
+        database["products"].update_one(
+            {"product_id": p["product_id"]},
+            {"$set": dict(p)},
+            upsert=True,
+        )
 
     if database["users"].count_documents({}) == 0:
         pw = os.environ.get("SEED_PASSWORD") or "demo1234"
@@ -96,6 +109,10 @@ def ensure_seed(db=None) -> dict:
             {"email": "cliente@controlfix.co", "name": "Cliente Demo", "role": "cliente", "password_hash": pw_hash},
         ])
     return {
+        "services": database["services"].count_documents({}),
+        "products": database["products"].count_documents({}),
+        "users": database["users"].count_documents({}),
+    }
         "services": database["services"].count_documents({}),
         "products": database["products"].count_documents({}),
         "users": database["users"].count_documents({}),
