@@ -78,6 +78,7 @@ def test_full_order_lifecycle_201_to_409_to_204():
         "controller_model": "DualSense Blanco",
         "problem_reported": "Drift en joystick izquierdo",
         "service_code": "DRIFT",
+        "data_consent": True,
     }
     order_2 = {**order_1, "order_number": "ORD-102", "controller_model": "DualSense Negro"}
     order_3 = {**order_1, "order_number": "ORD-103", "controller_model": "DualSense Rojo"}
@@ -108,6 +109,7 @@ def test_tecnico_updates_diagnosis_and_status_while_cliente_gets_403():
         "controller_model": "Control Carbon Black",
         "problem_reported": "No carga por el puerto USB-C",
         "service_code": "USBC",
+        "data_consent": True,
     }
     assert client.post("/orders", json=order, headers={"Authorization": f"Bearer {tok_cli}"}).status_code == 201
 
