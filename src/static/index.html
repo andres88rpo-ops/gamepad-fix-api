@@ -454,6 +454,45 @@
       font-size: 11.5px;
       color: var(--muted);
     }
+    footer {
+      border-top: 1px solid var(--line);
+      background: rgba(9, 11, 16, 0.72);
+      padding: 36px 24px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: #FFFFFF; }
+    .footer-meta {
+      width: 100%;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted-2);
+    }
   </style>
 </head>
 <body>
@@ -532,6 +571,30 @@
       <div class="services-bento" id="services-grid"></div>
     </section>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">
+          <span class="brand-dot"></span>
+          CONTROLFIX
+        </div>
+        <div style="color:var(--muted);font-size:13.5px;max-width:360px;">
+          Venta de controles originales calibrados y mantenimiento técnico de consolas, PC de escritorio, portátiles y tarjetas gráficas en Medellín.
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#venta">En venta</a>
+        <a href="#vendidos">Vendidos</a>
+        <a href="#servicios">Precios</a>
+        <a href="/taller">Taller y Seguimiento</a>
+      </div>
+      <div class="footer-meta">
+        <span>MEDELLÍN, ANTIOQUIA · ENTREGAS PRESENCIALES Y ENVÍOS</span>
+        <span>© 2026 CONTROLFIX · POLÍTICA DE DATOS LEY 1581 DE 2012</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
     function renderSaleCard(p) {
