@@ -82,10 +82,11 @@ PRODUCTS = [
 
 def ensure_seed(db=None) -> dict:
     database = db if db is not None else get_db()
+
     for s in SERVICES:
         database["services"].update_one({"code": s["code"]}, {"$set": dict(s)}, upsert=True)
 
-    # Limpia cualquier duplicado previo en products y asegura 1 solo documento por product_id
+    # Elimina duplicados previos en la colección products
     seen = set()
     for doc in database["products"].find({}, {"_id": 1, "product_id": 1}):
         pid = doc.get("product_id")
@@ -94,6 +95,7 @@ def ensure_seed(db=None) -> dict:
         else:
             seen.add(pid)
 
+    # Inserta o actualiza exactamente 1 documento por product_id
     for p in PRODUCTS:
         database["products"].update_one(
             {"product_id": p["product_id"]},
@@ -108,11 +110,8 @@ def ensure_seed(db=None) -> dict:
             {"email": "tecnico@controlfix.co", "name": "Técnico Principal", "role": "tecnico", "password_hash": pw_hash},
             {"email": "cliente@controlfix.co", "name": "Cliente Demo", "role": "cliente", "password_hash": pw_hash},
         ])
+
     return {
-        "services": database["services"].count_documents({}),
-        "products": database["products"].count_documents({}),
-        "users": database["users"].count_documents({}),
-    }
         "services": database["services"].count_documents({}),
         "products": database["products"].count_documents({}),
         "users": database["users"].count_documents({}),
