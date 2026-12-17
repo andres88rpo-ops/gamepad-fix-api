@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg: #0B0D12;
-      --panel: rgba(22, 26, 35, 0.68);
-      --panel-2: rgba(30, 35, 46, 0.82);
+      --panel: rgba(22, 26, 35, 0.72);
+      --panel-2: rgba(30, 35, 46, 0.86);
       --line: rgba(237, 238, 242, 0.10);
       --line-strong: rgba(237, 238, 242, 0.18);
       --text: #EDEEF2;
@@ -41,6 +41,34 @@
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fondo animado: DualShock 4 flotando sutilmente */
+    .bg-controller-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ps4-floating-svg {
+      width: min(78vw, 720px);
+      height: auto;
+      color: rgba(138, 160, 255, 0.055);
+      filter: drop-shadow(0 0 28px rgba(76, 111, 255, 0.12));
+      animation: floatController 11s ease-in-out infinite;
+    }
+    @keyframes floatController {
+      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
+      50% { transform: translateY(-22px) rotate(3deg) scale(1.03); }
+    }
+
+    header, main {
+      position: relative;
+      z-index: 1;
     }
     header {
       position: sticky;
@@ -134,7 +162,6 @@
       padding: 36px 24px 80px;
     }
 
-    /* Intro corta */
     .intro {
       padding: 18px 0 32px;
       border-bottom: 1px solid var(--line);
@@ -184,7 +211,6 @@
       flex-wrap: wrap;
     }
 
-    /* Encabezados de sección */
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -209,7 +235,6 @@
       text-transform: uppercase;
     }
 
-    /* Tarjetas compactas sin recortar fotos */
     .sale-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 295px));
@@ -334,7 +359,6 @@
       gap: 8px;
     }
 
-    /* Bento Grid de Servicios estilo The Experts */
     .services-bento {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -404,6 +428,23 @@
   </style>
 </head>
 <body>
+  <!-- Control PS4 flotando en el fondo -->
+  <div class="bg-controller-wrapper" aria-hidden="true">
+    <svg class="ps4-floating-svg" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M165 110 C120 110, 75 160, 60 250 C48 315, 85 345, 115 325 C140 308, 160 250, 195 235 L405 235 C440 250, 460 308, 485 325 C515 345, 552 315, 540 250 C525 160, 480 110, 435 110 C395 110, 375 128, 300 128 C225 128, 205 110, 165 110 Z" stroke="currentColor" stroke-width="3" />
+      <rect x="225" y="122" width="150" height="72" rx="10" stroke="currentColor" stroke-width="2.5" />
+      <circle cx="225" cy="218" r="26" stroke="currentColor" stroke-width="2.5" />
+      <circle cx="225" cy="218" r="14" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="375" cy="218" r="26" stroke="currentColor" stroke-width="2.5" />
+      <circle cx="375" cy="218" r="14" stroke="currentColor" stroke-width="1.5" />
+      <path d="M150 155 H166 V171 H182 V187 H166 V203 H150 V187 H134 V171 H150 Z" stroke="currentColor" stroke-width="2" />
+      <polygon points="442,146 451,162 433,162" stroke="currentColor" stroke-width="2" />
+      <circle cx="468" cy="176" r="8" stroke="currentColor" stroke-width="2" />
+      <path d="M435 194 L449 208 M449 194 L435 208" stroke="currentColor" stroke-width="2" />
+      <rect x="408" y="168" width="15" height="15" stroke="currentColor" stroke-width="2" />
+    </svg>
+  </div>
+
   <header>
     <div class="nav">
       <a class="brand" href="/">
@@ -421,7 +462,6 @@
   </header>
 
   <main class="container">
-    <!-- Intro corta y directa -->
     <section class="intro">
       <div>
         <div class="eyebrow" id="api-eyebrow">MEDELLÍN · CONTROLES ORIGINALES &amp; PC</div>
@@ -436,112 +476,25 @@
       </div>
     </section>
 
-    <!-- En venta: tamaño compacto, sin cosas atravesadas al lado -->
+    <!-- En venta (dinámico desde GET /products?status=disponible) -->
     <section id="venta">
       <div class="section-head">
         <h2>Disponible para la venta</h2>
-        <span class="section-meta">01 UNIDAD LISTA · ENTREGA EN MEDELLÍN</span>
+        <span class="section-meta" id="sale-meta">CARGANDO UNIDADES · ENTREGA EN MEDELLÍN</span>
       </div>
-      <div class="sale-grid">
-        <article class="item-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/repair_negro.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/repair_negro.jpg" alt="Control Coleccionistas PS4 V1 Jet Black" />
-          </div>
-          <div class="item-body">
-            <span class="tag tag-sale">● Disponible</span>
-            <h3 class="item-title">DualShock 4 V1 Coleccionistas (CUH-ZCT1E)</h3>
-            <p class="item-desc">
-              Placa <strong>JDM-001</strong> (sep 2013). Estético y funcional 10/10, cero drift (0.000) y prueba 7/7 aprobada.
-            </p>
-            <div class="price-row">
-              <span class="price-now">$180.000</span>
-              <span class="price-old">$220.000</span>
-            </div>
-            <div class="card-actions">
-              <a href="/taller?interes=Control+Coleccionistas+PS4+V1" class="btn btn-primary btn-sm" style="flex:1;">Apartar</a>
-              <a href="https://www.facebook.com/marketplace/item/4492586284288937" target="_blank" class="btn btn-ghost btn-sm">Anuncio ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
+      <div class="sale-grid" id="sale-grid"></div>
     </section>
 
-    <!-- Recién vendidos -->
+    <!-- Recién vendidos (dinámico desde GET /products?status=vendido) -->
     <section id="vendidos">
       <div class="section-head">
         <h2>Vendidos recientemente</h2>
-        <span class="section-meta">05 ENTREGADOS · 100% ORIGINALES Y CALIBRADOS</span>
+        <span class="section-meta" id="sold-meta">CARGANDO HISTORIAL · 100% ORIGINALES</span>
       </div>
-      <div class="sold-grid">
-        <article class="item-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/repair_rojo.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/repair_rojo.jpg" alt="Control PS4 V2 Crystal Red" />
-          </div>
-          <div class="item-body">
-            <span class="tag tag-sold">✓ Vendido · $150.000</span>
-            <h3 class="item-title">PS4 V2 · Crystal Red</h3>
-            <p class="item-desc">Edición rojo translúcido V2 restaurada y calibrada sin drift.</p>
-            <a href="https://www.facebook.com/marketplace/item/1191988176611641" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
-          </div>
-        </article>
-
-        <article class="item-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/hero_berry.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/hero_berry.jpg" alt="Control PS4 V2 Berry Blue" />
-          </div>
-          <div class="item-body">
-            <span class="tag tag-sold">✓ Vendido · $150.000</span>
-            <h3 class="item-title">PS4 V2 · Berry Blue</h3>
-            <p class="item-desc">Placa JDM-055, mantenimiento completo y calibración 0.000.</p>
-            <a href="https://www.facebook.com/marketplace/item/1784028565838854" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
-          </div>
-        </article>
-
-        <article class="item-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/sold_tlou.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/sold_tlou.jpg" alt="Control PS4 V2 Jet Black" />
-          </div>
-          <div class="item-body">
-            <span class="tag tag-sold">✓ Vendido · $140.000</span>
-            <h3 class="item-title">PS4 V2 · Jet Black</h3>
-            <p class="item-desc">Placa JDM-055 revisada en banco y prueba 7/7 aprobada.</p>
-            <a href="https://www.facebook.com/marketplace/item/2637996646659850" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
-          </div>
-        </article>
-
-        <article class="item-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/sold_glacier.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/sold_glacier.jpg" alt="Control PS4 V1 Glacier White" />
-          </div>
-          <div class="item-body">
-            <span class="tag tag-sold">✓ Vendido · $95.000</span>
-            <h3 class="item-title">PS4 V1 · Glacier White</h3>
-            <p class="item-desc">Blanco original V1 restaurado con limpieza profunda y batería.</p>
-            <a href="https://www.facebook.com/marketplace/item/1390820003234297" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
-          </div>
-        </article>
-
-        <article class="item-card">
-          <div class="photo-frame">
-            <img class="bg-blur" src="/static/img/sold_uncharted.jpg" alt="" aria-hidden="true" />
-            <img class="fg-img" src="/static/img/sold_uncharted.jpg" alt="Control PS4 V2 Jet Black #2" />
-          </div>
-          <div class="item-body">
-            <span class="tag tag-sold">✓ Vendido · $120.000</span>
-            <h3 class="item-title">PS4 V2 · Jet Black #2</h3>
-            <p class="item-desc">Segunda unidad JDM-055 calibrada y entregada con garantía.</p>
-            <a href="https://www.facebook.com/marketplace/item/4842259372659723" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>
-          </div>
-        </article>
-      </div>
+      <div class="sold-grid" id="sold-grid"></div>
     </section>
 
-    <!-- Precios de los servicios abajo -->
+    <!-- Precios de los servicios (dinámico desde GET /services) -->
     <section id="servicios">
       <div class="section-head">
         <h2>Precios de servicios</h2>
@@ -552,14 +505,80 @@
   </main>
 
   <script>
+    function renderSaleCard(p) {
+      const priceNow = `$${Number(p.price_cop).toLocaleString('es-CO')}`;
+      const priceOld = p.old_price_cop ? `<span class="price-old">$${Number(p.old_price_cop).toLocaleString('es-CO')}</span>` : '';
+      const extBtn = p.external_url
+        ? `<a href="${p.external_url}" target="_blank" class="btn btn-ghost btn-sm">Anuncio ↗</a>`
+        : '';
+      return `
+        <article class="item-card">
+          <div class="photo-frame">
+            <img class="bg-blur" src="${p.image_url}" alt="" aria-hidden="true" />
+            <img class="fg-img" src="${p.image_url}" alt="${p.title}" />
+          </div>
+          <div class="item-body">
+            <span class="tag tag-sale">● Disponible</span>
+            <h3 class="item-title">${p.title}</h3>
+            <p class="item-desc">${p.description}</p>
+            <div class="price-row">
+              <span class="price-now">${priceNow}</span>
+              ${priceOld}
+            </div>
+            <div class="card-actions">
+              <a href="/taller?interes=${encodeURIComponent(p.title)}" class="btn btn-primary btn-sm" style="flex:1;">Apartar</a>
+              ${extBtn}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSoldCard(p) {
+      const price = `$${Number(p.price_cop).toLocaleString('es-CO')}`;
+      const extBtn = p.external_url
+        ? `<a href="${p.external_url}" target="_blank" class="btn btn-ghost btn-sm" style="margin-top:auto;">Historial ↗</a>`
+        : '';
+      return `
+        <article class="item-card">
+          <div class="photo-frame">
+            <img class="bg-blur" src="${p.image_url}" alt="" aria-hidden="true" />
+            <img class="fg-img" src="${p.image_url}" alt="${p.title}" />
+          </div>
+          <div class="item-body">
+            <span class="tag tag-sold">✓ Vendido · ${price}</span>
+            <h3 class="item-title">${p.title}</h3>
+            <p class="item-desc">${p.description}</p>
+            ${extBtn}
+          </div>
+        </article>
+      `;
+    }
+
     async function loadPublicData() {
       try {
-        const rh = await fetch('/health');
+        const [rh, rs, rp] = await Promise.all([
+          fetch('/health'),
+          fetch('/services'),
+          fetch('/products'),
+        ]);
         const dh = await rh.json();
         if (dh.status !== 'ok') {
           document.getElementById('status-dot').style.background = '#FBBF24';
         }
-        const rs = await fetch('/services');
+
+        const products = await rp.json();
+        const available = products.filter(p => p.status === 'disponible');
+        const sold = products.filter(p => p.status === 'vendido');
+
+        document.getElementById('sale-meta').textContent =
+          `${String(available.length).padStart(2, '0')} ${available.length === 1 ? 'UNIDAD LISTA' : 'UNIDADES LISTAS'} · ENTREGA EN MEDELLÍN`;
+        document.getElementById('sale-grid').innerHTML = available.map(renderSaleCard).join('');
+
+        document.getElementById('sold-meta').textContent =
+          `${String(sold.length).padStart(2, '0')} ENTREGADOS · 100% ORIGINALES Y CALIBRADOS`;
+        document.getElementById('sold-grid').innerHTML = sold.map(renderSoldCard).join('');
+
         const services = await rs.json();
         document.getElementById('services-grid').innerHTML = services.map((s, idx) => `
           <div class="service-cell">
