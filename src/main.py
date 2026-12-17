@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.staticfiles import StaticFiles
 
@@ -55,6 +55,28 @@ def home():
 @app.get("/taller", include_in_schema=False)
 def taller_page():
     return FileResponse(os.path.join(STATIC_DIR, "taller.html"))
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots_txt():
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /docs\n"
+        "Disallow: /redoc\n"
+        "Sitemap: https://gamepad-fix-api.vercel.app/sitemap.xml\n"
+    )
+    return PlainTextResponse(content)
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap_xml():
+    content = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gamepad-fix-api.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://gamepad-fix-api.vercel.app/taller</loc><priority>0.8</priority></url>
+</urlset>"""
+    return PlainTextResponse(content, media_type="application/xml")
 
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token", auto_error=False)
