@@ -83,10 +83,15 @@ PRODUCTS = [
 def ensure_seed(db=None) -> dict:
     database = db if db is not None else get_db()
 
+    # $setOnInsert: solo crea si no existe; NO sobrescribe tus cambios
     for s in SERVICES:
-        database["services"].update_one({"code": s["code"]}, {"$set": dict(s)}, upsert=True)
+        database["services"].update_one(
+            {"code": s["code"]},
+            {"$setOnInsert": dict(s)},
+            upsert=True,
+        )
 
-    # Elimina duplicados previos en la colección products
+    # Elimina duplicados previos en products si existieran
     seen = set()
     for doc in database["products"].find({}, {"_id": 1, "product_id": 1}):
         pid = doc.get("product_id")
@@ -95,11 +100,11 @@ def ensure_seed(db=None) -> dict:
         else:
             seen.add(pid)
 
-    # Inserta o actualiza exactamente 1 documento por product_id
+    # $setOnInsert: respeta cuando cambies un control a vendido o disponible
     for p in PRODUCTS:
         database["products"].update_one(
             {"product_id": p["product_id"]},
-            {"$set": dict(p)},
+            {"$setOnInsert": dict(p)},
             upsert=True,
         )
 
