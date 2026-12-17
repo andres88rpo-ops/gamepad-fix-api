@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -175,7 +176,7 @@
       <div class="nav-links">
         <a href="/">← Vitrina</a>
         <a href="/taller" class="active">Taller y Seguimiento</a>
-        <button id="btn-logout" class="btn btn-ghost btn-sm hidden" onclick="logout()">Cerrar sesión</button>
+        <button id="btn-logout" type="button" class="btn btn-ghost btn-sm hidden" onclick="logout()">Cerrar sesión</button>
       </div>
     </div>
   </header>
@@ -291,7 +292,7 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <h2 id="orders-title" style="margin:0;">Mis órdenes</h2>
-          <button class="btn btn-ghost btn-sm" onclick="loadOrders()">Actualizar lista</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="loadOrders()">Actualizar lista</button>
         </div>
         <div id="orders-list" class="muted">Cargando órdenes...</div>
       </div>
@@ -406,7 +407,7 @@
     }
 
     async function loadServicesSelect() {
-      const res = await fetch('/services');
+      const res = await fetch(`/services?t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       const sel = document.getElementById('o-service');
       sel.innerHTML = data.map(s => `<option value="${s.code}">${s.code} · ${s.name} ($${Number(s.price_cop).toLocaleString('es-CO')})</option>`).join('');
@@ -421,7 +422,7 @@
               <strong>${s.code} · ${s.name}</strong>
               <div class="muted">$${Number(s.price_cop).toLocaleString('es-CO')} · ${s.estimated_hours}h</div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="deleteService('${s.code}')">Eliminar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteService('${s.code}')">Eliminar</button>
           </div>
         `).join('');
       }
@@ -430,65 +431,117 @@
     async function loadAdminProducts() {
       if (getRole() !== 'tecnico') return;
       const list = document.getElementById('admin-products-list');
-      const res = await fetch('/products');
-      const products = await res.json();
-      if (!products.length) {
-        list.innerHTML = '<p class="muted">No hay productos en la vitrina.</p>';
-        return;
-      }
-      list.innerHTML = products.map(p => `
-        <div class="prod-row">
-          <div style="display:flex;align-items:center;gap:12px;min-width:220px;">
-            <img class="prod-thumb" src="${p.image_url}" alt="${p.title}" />
-            <div>
-              <strong>${p.title}</strong>
-              <div class="muted">${p.product_id} · $${Number(p.price_cop).toLocaleString('es-CO')} · <span class="badge ${p.status === 'disponible' ? 'badge-ok' : ''}">${p.status}</span></div>
+      try {
+        const res = await fetch(`/products?t=${Date.now()}`, { cache: 'no-store' });
+        const products = await res.json();
+        if (!products.length) {
+          list.innerHTML = '<p class="muted">No hay productos en la vitrina.</p>';
+          return;
+        }
+        list.innerHTML = products.map(p => `
+          <div class="prod-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:220px;">
+              <img class="prod-thumb" src="${p.image_url}" alt="${p.title}" />
+              <div>
+                <strong>${p.title}</strong>
+                <div class="muted">${p.product_id} · $${Number(p.price_cop).toLocaleString('es-CO')} · <span class="badge ${p.status === 'disponible' ? 'badge-ok' : ''}">${p.status}</span></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleProductStatus('${p.product_id}', '${p.status}')">
+                Marcar ${p.status === 'disponible' ? 'vendido' : 'disponible'}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct('${p.product_id}')">Eliminar</button>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-ghost btn-sm" onclick="toggleProductStatus('${p.product_id}', '${p.status}')">
-              Marcar ${p.status === 'disponible' ? 'vendido' : 'disponible'}
-            </button>
-            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.product_id}')">Eliminar</button>
-          </div>
-        </div>
-      `).join('');
+        `).join('');
+      } catch (err) {
+        list.innerHTML = `<p class="msg msg-err">Error cargando productos: ${err.message}</p>`;
+      }
     }
 
     async function toggleProductStatus(id, currentStatus) {
+      const msg = document.getElementById('prod-msg');
       const next = currentStatus === 'disponible' ? 'vendido' : 'disponible';
-      const res = await fetch(`/products/${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
-        body: JSON.stringify({ status: next }),
-      });
-      if (res.ok) loadAdminProducts();
-      else alert('No se pudo cambiar el estado del producto');
+      try {
+        const res = await fetch(`/products/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${getToken()}`,
+          },
+          body: JSON.stringify({ status: next }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          msg.className = 'msg msg-err';
+          msg.textContent = `Error ${res.status}: ${data.detail || 'No se pudo cambiar el estado'}`;
+          if (res.status === 401) logout();
+          return;
+        }
+        msg.className = 'msg msg-ok';
+        msg.textContent = `Producto "${id}" actualizado a ${next}.`;
+        await loadAdminProducts();
+      } catch (err) {
+        msg.className = 'msg msg-err';
+        msg.textContent = `Error de red: ${err.message}`;
+      }
     }
 
     async function deleteProduct(id) {
+      const msg = document.getElementById('prod-msg');
       if (!confirm(`¿Eliminar "${id}" de la vitrina?`)) return;
-      const res = await fetch(`/products/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${getToken()}` },
-      });
-      if (res.ok) loadAdminProducts();
-      else alert('No se pudo eliminar el producto');
+      try {
+        const res = await fetch(`/products/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${getToken()}` },
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          msg.className = 'msg msg-err';
+          msg.textContent = `Error ${res.status}: ${data.detail || 'No se pudo eliminar el producto'}`;
+          if (res.status === 401) logout();
+          return;
+        }
+        msg.className = 'msg msg-ok';
+        msg.textContent = `Producto "${id}" eliminado.`;
+        await loadAdminProducts();
+      } catch (err) {
+        msg.className = 'msg msg-err';
+        msg.textContent = `Error de red: ${err.message}`;
+      }
     }
 
     async function deleteService(code) {
+      const msg = document.getElementById('srv-msg');
       if (!confirm(`¿Eliminar el servicio "${code}"?`)) return;
-      const res = await fetch(`/services/${encodeURIComponent(code)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${getToken()}` },
-      });
-      if (res.ok) loadServicesSelect();
-      else alert('No se pudo eliminar el servicio');
+      try {
+        const res = await fetch(`/services/${encodeURIComponent(code)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${getToken()}` },
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          msg.className = 'msg msg-err';
+          msg.textContent = `Error ${res.status}: ${data.detail || 'No se pudo eliminar el servicio'}`;
+          if (res.status === 401) logout();
+          return;
+        }
+        msg.className = 'msg msg-ok';
+        msg.textContent = `Servicio "${code}" eliminado.`;
+        await loadServicesSelect();
+      } catch (err) {
+        msg.className = 'msg msg-err';
+        msg.textContent = `Error de red: ${err.message}`;
+      }
     }
 
     async function loadOrders() {
       const box = document.getElementById('orders-list');
-      const res = await fetch('/orders', { headers: { Authorization: `Bearer ${getToken()}` } });
+      const res = await fetch(`/orders?t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
       if (res.status === 401) return logout();
       const orders = await res.json();
       const isTech = getRole() === 'tecnico';
@@ -539,7 +592,7 @@
               <select id="stat-${o.order_number}" style="flex:1;min-width:140px;">
                 ${['recibido','en_diagnostico','en_reparacion','listo','entregado'].map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}
               </select>
-              <button class="btn btn-primary btn-sm" onclick="updateOrder('${o.order_number}')">Guardar</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="updateOrder('${o.order_number}')">Guardar</button>
             </div>
           ` : ''}
         </div>
