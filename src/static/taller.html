@@ -537,6 +537,7 @@
     }
 
     async function loadOrders() {
+      if (!getToken()) return;
       const box = document.getElementById('orders-list');
       const res = await fetch(`/orders?t=${Date.now()}`, {
         cache: 'no-store',
