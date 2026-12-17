@@ -37,18 +37,47 @@ def _public_order(doc: dict) -> dict:
 
 
 class OrdersRepo:
-    """Adapter hacia la colección `orders` de MongoDB."""
+    """Adapter hacia las colecciones de MongoDB."""
 
     def __init__(self, db):
         self.col = db["orders"]
         self.services = db["services"]
+        self.products = db["products"]
 
+    # --- Servicios ---
     def list_services(self) -> list[dict]:
         return list(self.services.find({}, {"_id": 0}))
 
     def find_service(self, code: str) -> dict | None:
         return self.services.find_one({"code": code}, {"_id": 0})
 
+    def upsert_service(self, doc: dict) -> dict:
+        self.services.update_one({"code": doc["code"]}, {"$set": dict(doc)}, upsert=True)
+        return self.find_service(doc["code"])
+
+    def delete_service(self, code: str) -> bool:
+        return self.services.delete_one({"code": code}).deleted_count > 0
+
+    # --- Productos (Vitrina) ---
+    def list_products(self, status: str | None = None) -> list[dict]:
+        query = {"status": status} if status else {}
+        return list(self.products.find(query, {"_id": 0}))
+
+    def find_product(self, product_id: str) -> dict | None:
+        return self.products.find_one({"product_id": product_id}, {"_id": 0})
+
+    def insert_product(self, doc: dict) -> dict:
+        self.products.insert_one(dict(doc))
+        return self.find_product(doc["product_id"])
+
+    def update_product(self, product_id: str, fields: dict) -> dict | None:
+        self.products.update_one({"product_id": product_id}, {"$set": fields})
+        return self.find_product(product_id)
+
+    def delete_product(self, product_id: str) -> bool:
+        return self.products.delete_one({"product_id": product_id}).deleted_count > 0
+
+    # --- Órdenes ---
     def find_by_order_number(self, order_number: str) -> dict | None:
         return self.col.find_one({"order_number": order_number}, {"_id": 0})
 
@@ -90,9 +119,52 @@ class RepairService:
     def __init__(self, repo: OrdersRepo):
         self.repo = repo
 
+    # --- Catálogo de Servicios ---
     def list_services(self) -> list[dict]:
         return self.repo.list_services()
 
+    def save_service(self, data, user: dict) -> dict:
+        if not is_tecnico(user):
+            raise ForbiddenError("Solo el técnico puede crear o editar servicios")
+        doc = data.model_dump()
+        doc["code"] = doc["code"].upper().strip()
+        return self.repo.upsert_service(doc)
+
+    def delete_service(self, code: str, user: dict) -> None:
+        if not is_tecnico(user):
+            raise ForbiddenError("Solo el técnico puede eliminar servicios")
+        if not self.repo.delete_service(code.upper().strip()):
+            raise NotFoundError(f"No existe el servicio '{code}'")
+
+    # --- Catálogo de Productos ---
+    def list_products(self, status: str | None = None) -> list[dict]:
+        return self.repo.list_products(status=status)
+
+    def create_product(self, data, user: dict) -> dict:
+        if not is_tecnico(user):
+            raise ForbiddenError("Solo el técnico puede agregar productos a la vitrina")
+        if self.repo.find_product(data.product_id) is not None:
+            raise ConflictError(f"Ya existe el producto '{data.product_id}'")
+        return self.repo.insert_product(data.model_dump())
+
+    def update_product(self, product_id: str, data, user: dict) -> dict:
+        if not is_tecnico(user):
+            raise ForbiddenError("Solo el técnico puede modificar productos")
+        existing = self.repo.find_product(product_id)
+        if existing is None:
+            raise NotFoundError(f"No existe el producto '{product_id}'")
+        updates = {k: v for k, v in data.model_dump().items() if v is not None}
+        if not updates:
+            return existing
+        return self.repo.update_product(product_id, updates)
+
+    def delete_product(self, product_id: str, user: dict) -> None:
+        if not is_tecnico(user):
+            raise ForbiddenError("Solo el técnico puede eliminar productos")
+        if not self.repo.delete_product(product_id):
+            raise NotFoundError(f"No existe el producto '{product_id}'")
+
+    # --- Órdenes ---
     def create_order(self, data, owner: str) -> dict:
         if self.repo.find_service(data.service_code) is None:
             raise NotFoundError(f"No existe el servicio '{data.service_code}'")
