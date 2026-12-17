@@ -83,19 +83,7 @@
       align-items: center;
       justify-content: center;
     }
-    .ps4-floating-svg {
-      width: min(78vw, 720px);
-      height: auto;
-      color: rgba(138, 160, 255, 0.055);
-      filter: drop-shadow(0 0 28px rgba(76, 111, 255, 0.12));
-      animation: floatController 11s ease-in-out infinite;
-    }
-    @keyframes floatController {
-      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
-      50% { transform: translateY(-22px) rotate(3deg) scale(1.03); }
-    }
-
-    header, main {
+    header, main, footer {
       position: relative;
       z-index: 1;
     }
@@ -496,22 +484,7 @@
   </style>
 </head>
 <body>
-  <!-- Control PS4 flotando en el fondo -->
-  <div class="bg-controller-wrapper" aria-hidden="true">
-    <svg class="ps4-floating-svg" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M165 110 C120 110, 75 160, 60 250 C48 315, 85 345, 115 325 C140 308, 160 250, 195 235 L405 235 C440 250, 460 308, 485 325 C515 345, 552 315, 540 250 C525 160, 480 110, 435 110 C395 110, 375 128, 300 128 C225 128, 205 110, 165 110 Z" stroke="currentColor" stroke-width="3" />
-      <rect x="225" y="122" width="150" height="72" rx="10" stroke="currentColor" stroke-width="2.5" />
-      <circle cx="225" cy="218" r="26" stroke="currentColor" stroke-width="2.5" />
-      <circle cx="225" cy="218" r="14" stroke="currentColor" stroke-width="1.5" />
-      <circle cx="375" cy="218" r="26" stroke="currentColor" stroke-width="2.5" />
-      <circle cx="375" cy="218" r="14" stroke="currentColor" stroke-width="1.5" />
-      <path d="M150 155 H166 V171 H182 V187 H166 V203 H150 V187 H134 V171 H150 Z" stroke="currentColor" stroke-width="2" />
-      <polygon points="442,146 451,162 433,162" stroke="currentColor" stroke-width="2" />
-      <circle cx="468" cy="176" r="8" stroke="currentColor" stroke-width="2" />
-      <path d="M435 194 L449 208 M449 194 L435 208" stroke="currentColor" stroke-width="2" />
-      <rect x="408" y="168" width="15" height="15" stroke="currentColor" stroke-width="2" />
-    </svg>
-  </div>
+  <script src="/static/bg-symbols.js"></script>
 
   <header>
     <div class="nav">
