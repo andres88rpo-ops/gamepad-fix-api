@@ -19,12 +19,22 @@ class OrderCreate(BaseModel):
     problem_reported: str = Field(min_length=4, max_length=300, examples=["Drift en joystick izquierdo"])
     service_code: str = Field(min_length=2, max_length=20, examples=["DRIFT"])
     order_type: TipoOrden = Field(default="regular", examples=["regular"])
+    data_consent: bool = Field(default=False, description="Autorización obligatoria de tratamiento de datos (Ley 1581 de 2012)")
 
 
 class GoogleTokenIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id_token: str = Field(min_length=20)
+
+
+class UserRegister(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(min_length=5, max_length=120, examples=["cliente@correo.com"])
+    name: str = Field(min_length=2, max_length=80, examples=["Juan Pérez"])
+    password: str = Field(min_length=6, max_length=80, examples=["claveSegura123"])
+    data_consent: bool = Field(description="Debe ser True para aceptar la política de datos")
 
 
 class OrderUpdate(BaseModel):
