@@ -184,46 +184,47 @@
   </header>
 
   <main class="container">
-    <!-- Vista sin sesión: Login y Registro -->
+    <!-- Vista con un solo acceso unificado -->
     <section id="auth-section">
-      <h1>Acceso al Taller y Seguimiento</h1>
-      <p class="muted">Inicia sesión para registrar o consultar tus órdenes. El panel administrativo es exclusivo del técnico autorizado.</p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h2>Iniciar sesión</h2>
-          <form id="login-form">
-            <label for="login-email">Correo electrónico</label>
-            <input id="login-email" type="email" required placeholder="tu@correo.com" />
-            <label for="login-pass">Contraseña</label>
-            <input id="login-pass" type="password" required placeholder="••••••••" />
-            <button type="submit" class="btn btn-primary" style="margin-top:14px;width:100%;">Entrar</button>
-          </form>
-          <div id="login-msg" class="msg"></div>
-        </div>
+      <div style="max-width:460px;margin:20px auto 0;">
+        <h1 style="text-align:center;">Acceso al Taller y Seguimiento</h1>
+        <p class="muted" style="text-align:center;margin-bottom:22px;">
+          Ingresa con tu correo y contraseña: según tu cuenta se abre tu perfil de cliente o el panel de técnico.
+        </p>
 
         <div class="card">
-          <h2>Crear cuenta de cliente</h2>
-          <form id="reg-form">
-            <label for="reg-name">Nombre completo</label>
-            <input id="reg-name" type="text" required placeholder="Tu nombre" />
-            <label for="reg-email">Correo electrónico</label>
-            <input id="reg-email" type="email" required placeholder="cliente@correo.com" />
-            <label for="reg-pass">Contraseña (mínimo 6 caracteres)</label>
-            <input id="reg-pass" type="password" minlength="6" required placeholder="••••••••" />
-            <div class="checkbox-row">
-              <input id="reg-consent" type="checkbox" required />
-              <label for="reg-consent" style="margin:0;">Acepto el <strong>Aviso de Tratamiento de Datos Personales</strong> (Ley 1581 de 2012) para el registro y seguimiento de mis servicios.</label>
+          <h2 id="auth-title">Iniciar sesión</h2>
+          <form id="auth-form">
+            <div id="reg-only-name" class="hidden">
+              <label for="auth-name">Nombre completo</label>
+              <input id="auth-name" type="text" placeholder="Tu nombre" />
             </div>
-            <button type="submit" class="btn btn-ghost" style="width:100%;">Registrarme</button>
-          </form>
-          <div id="reg-msg" class="msg"></div>
-        </div>
-      </div>
 
-      <div class="privacy-box">
-        <strong>Aviso de Tratamiento de Datos (Ley 1581 de 2012 · Colombia):</strong>
-        ControlFix (Medellín) utiliza tus datos únicamente para gestionar órdenes de reparación, diagnóstico técnico y garantía. Tus contraseñas se almacenan cifradas, el acceso está protegido mediante JWT y control de roles, y puedes solicitar conocer, actualizar o eliminar tus datos en cualquier momento.
+            <label for="auth-email">Correo electrónico</label>
+            <input id="auth-email" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+
+            <label for="auth-pass">Contraseña</label>
+            <input id="auth-pass" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••" />
+
+            <div id="reg-only-consent" class="checkbox-row hidden">
+              <input id="auth-consent" type="checkbox" />
+              <label for="auth-consent" style="margin:0;">Acepto el <strong>Aviso de Tratamiento de Datos Personales</strong> (Ley 1581 de 2012) para el registro y seguimiento de mis servicios.</label>
+            </div>
+
+            <button id="auth-submit" type="submit" class="btn btn-primary" style="margin-top:14px;width:100%;">Entrar</button>
+          </form>
+          <div id="auth-msg" class="msg"></div>
+
+          <div style="text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);">
+            <span id="auth-switch-text">¿Cliente nuevo?</span>
+            <button id="auth-switch-btn" type="button" onclick="toggleAuthMode()" style="background:none;border:none;color:var(--signal-2);font-weight:600;cursor:pointer;font-size:13.5px;text-decoration:underline;padding:0 4px;">Crear cuenta</button>
+          </div>
+        </div>
+
+        <div class="privacy-box">
+          <strong>Aviso de Tratamiento de Datos (Ley 1581 de 2012 · Colombia):</strong>
+          ControlFix (Medellín) utiliza tus datos únicamente para gestionar órdenes de reparación, diagnóstico técnico y garantía. Tus contraseñas se almacenan cifradas y el acceso está protegido con JWT y roles.
+        </div>
       </div>
     </section>
 
@@ -637,34 +638,48 @@
       }
     }
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
+    let isRegisterMode = false;
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById('auth-title').textContent = isRegisterMode ? 'Crear cuenta de cliente' : 'Iniciar sesión';
+      document.getElementById('auth-submit').textContent = isRegisterMode ? 'Crear cuenta y entrar' : 'Entrar';
+      document.getElementById('auth-switch-text').textContent = isRegisterMode ? '¿Ya tienes cuenta?' : '¿Cliente nuevo?';
+      document.getElementById('auth-switch-btn').textContent = isRegisterMode ? 'Iniciar sesión' : 'Crear cuenta';
+      document.getElementById('reg-only-name').classList.toggle('hidden', !isRegisterMode);
+      document.getElementById('reg-only-consent').classList.toggle('hidden', !isRegisterMode);
+      document.getElementById('auth-name').required = isRegisterMode;
+      document.getElementById('auth-consent').required = isRegisterMode;
+      document.getElementById('auth-pass').autocomplete = isRegisterMode ? 'new-password' : 'current-password';
+      document.getElementById('auth-msg').className = 'msg';
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const msg = document.getElementById('login-msg');
-      const body = new URLSearchParams({
-        username: document.getElementById('login-email').value,
-        password: document.getElementById('login-pass').value,
-      });
+      const msg = document.getElementById('auth-msg');
+      const email = document.getElementById('auth-email').value.trim();
+      const pass = document.getElementById('auth-pass').value;
+
+      if (isRegisterMode) {
+        const res = await fetch('/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('auth-name').value.trim(),
+            email,
+            password: pass,
+            data_consent: document.getElementById('auth-consent').checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'No se pudo registrar'; return; }
+        setSession(data.access_token, data.email, data.role);
+        return;
+      }
+
+      const body = new URLSearchParams({ username: email, password: pass });
       const res = await fetch('/token', { method: 'POST', body });
       const data = await res.json();
       if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'Error de acceso'; return; }
-      setSession(data.access_token, data.email, data.role);
-    });
-
-    document.getElementById('reg-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('reg-msg');
-      const res = await fetch('/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: document.getElementById('reg-name').value,
-          email: document.getElementById('reg-email').value,
-          password: document.getElementById('reg-pass').value,
-          data_consent: document.getElementById('reg-consent').checked,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) { msg.className = 'msg msg-err'; msg.textContent = data.detail || 'No se pudo registrar'; return; }
       setSession(data.access_token, data.email, data.role);
     });
 
